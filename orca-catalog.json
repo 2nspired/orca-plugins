@@ -1,0 +1,81 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-catalog.v2.schema.json",
+  "catalogVersion": 2,
+  "name": "2nspired Orca plugins",
+  "owner": "2nspired",
+  "plugins": [
+    {
+      "id": "2nspired.kurzgesagt-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/2nspired/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/kurzgesagt-theme"
+      },
+      "description": "A bright night-sky app, syntax and terminal theme: deep indigo, a gold highlight and vivid code colors. Fan-made, inspired by Kurzgesagt.",
+      "categories": [
+        "themes",
+        "terminal-themes"
+      ],
+      "releases": [
+        {
+          "version": "0.3.0",
+          "commit": "98145ebdea5737fbaccf4c02a55df792f3817da2",
+          "contentHash": "90c0bbdbbbc34f8940e9d35c6bfffdefb73ea58ec649b6f815663b73bf774c37",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Kurzgesagt for Orca",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Kurzgesagt"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Kurzgesagt"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/kurzgesagt-theme/images/cover.png",
+              "alt": "Kurzgesagt for Orca: an indigo editor window with vivid syntax colors, set in a starry sky beside a gold sun",
+              "sha256": "2c05cd878dc8fec3fdb54516fc1e4e75db18df7d91c2681428b12598dea90227",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/kurzgesagt-theme/images/editor.png",
+                "alt": "Editor with a file tree, TypeScript in pink, teal, lime and gold, and a terminal panel below",
+                "sha256": "39ad7b7e7708098d7a2e813373eb4e418694fb8796fef7af64b491c4d2d736bd",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/kurzgesagt-theme/images/diff.png",
+                "alt": "Side-by-side diff with deep red and green rows, readable code colors and highlighted changed words",
+                "sha256": "e1888ddb3b6a97869f9c8a7a8aa0627b524d5a0e7a09073ed0c0b26bdcfa426c",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/kurzgesagt-theme/images/terminal.png",
+                "alt": "Terminal running tests and git status, beside swatches of all sixteen terminal colors",
+                "sha256": "5161996cc69477d4ee9bddea90aebbd304a158f6a4c259bb1b6a5bdde3182386",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/kurzgesagt-theme/images/palette.png",
+                "alt": "The palette: each syntax color drawn as a planet with its role and hex value",
+                "sha256": "cbeb6eb53b7949e5d54dd3e29bc4b13bba7b4c99b27680ec95420d228aeacc27",
+                "width": 2560,
+                "height": 1600
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
