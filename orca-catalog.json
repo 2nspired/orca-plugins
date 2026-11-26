@@ -19,6 +19,63 @@
       ],
       "releases": [
         {
+          "version": "0.4.0",
+          "commit": "44f51daa3cb6621c5e159df9f14dfe350cf593db",
+          "contentHash": "79af065c691d32e0f2e92340e2c506e4795bf2fca7c628f63e68b123d81d52fe",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Kurzgesagt for Orca",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Kurzgesagt"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Kurzgesagt"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/kurzgesagt-theme/images/cover.png",
+              "alt": "Kurzgesagt for Orca: an indigo editor window with vivid syntax colors, set in a starry sky beside a gold sun",
+              "sha256": "516cebbcb706035a132204cc7f7daf32d974917b76ba1cfd99b579bd2f201c7b",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/kurzgesagt-theme/images/editor.png",
+                "alt": "Editor with a file tree, TypeScript in pink, teal, lime and gold, and a terminal panel below",
+                "sha256": "60874082d0af78c0899eb9ca78ef1f8e1d89984f528be00c0182bcac507fc3ee",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/kurzgesagt-theme/images/diff.png",
+                "alt": "Side-by-side diff with deep teal added rows and rust removed rows, readable code colors and highlighted changed words",
+                "sha256": "753563bebe03acb6c528a8a16fbdc2aaec025ab82f8f2d64a39a36f339b37970",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/kurzgesagt-theme/images/terminal.png",
+                "alt": "Terminal running tests and git status, beside swatches of all sixteen terminal colors",
+                "sha256": "f6a463e0481be3e8ba306141b4850dc5d6614524c66a59a5a07dcda3a357d7d4",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/kurzgesagt-theme/images/palette.png",
+                "alt": "The palette: each syntax color drawn as a planet with its role and hex value",
+                "sha256": "0ff80de3e0efbf56fb2818df94d6134abe34ed1e7a9727a4cc66147b61d9ab0a",
+                "width": 2560,
+                "height": 1600
+              }
+            ]
+          }
+        },
+        {
           "version": "0.3.1",
           "commit": "fb3403d215a119a8046bc03bf14cfd5638d103f9",
           "contentHash": "16bb59e4e01856689fa69e00bfa330e343767b96d53fb6b91cd85f02852df198",
@@ -142,12 +199,69 @@
         "ref": "main",
         "path": "plugins/sunset-drive-theme"
       },
-      "description": "A synthwave sunset app, syntax and terminal theme: navy night, a sun-gold highlight and vivid pink, blue and yellow code colors.",
+      "description": "A synthwave sunset app, syntax and terminal theme: navy night, a sun-gold highlight and vivid pink, blue, yellow and mint code colors.",
       "categories": [
         "themes",
         "terminal-themes"
       ],
       "releases": [
+        {
+          "version": "0.2.0",
+          "commit": "44f51daa3cb6621c5e159df9f14dfe350cf593db",
+          "contentHash": "9d154ccd10bb74426099e923c687700b191ea995ebaedea3512d881874b828ad",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Sunset Drive for Orca",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Sunset Drive"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Sunset Drive"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/sunset-drive-theme/images/cover.png",
+              "alt": "Sunset Drive for Orca: a navy editor window with pink, yellow and blue code in front of a striped synthwave sun over the sea",
+              "sha256": "2741ce8c816716ff670f490b265bfdc7559d51e0a14e49cd79ff47e2084d2188",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/sunset-drive-theme/images/editor.png",
+                "alt": "Editor with a file tree, TypeScript in pink, blue, yellow and orange, and a terminal panel below",
+                "sha256": "1e82395452c27db555df8bf91c13e1d1d0600a00ed1e736cc209eef1fe388e9b",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/sunset-drive-theme/images/diff.png",
+                "alt": "Side-by-side diff with deep teal added rows and rust removed rows, readable code colors and highlighted changed words",
+                "sha256": "7ee842568e6399957a40044f76827159c7d041a4008f706646a11aa316d26d96",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/sunset-drive-theme/images/terminal.png",
+                "alt": "Terminal running tests and git status beside swatches of all sixteen terminal colors",
+                "sha256": "6117e5fd93d4802e5ff51ba880eb119534689dbc28f0ce483a4fc3c416905592",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/sunset-drive-theme/images/palette.png",
+                "alt": "The Sunset Drive palette with each color role and hex value",
+                "sha256": "3d7f4f8ecaed9dc38beac504b4cb2fc532ef4014cc79c09d7eda96150c7f228f",
+                "width": 2560,
+                "height": 1600
+              }
+            ]
+          }
+        },
         {
           "version": "0.1.0",
           "commit": "219fabd58b63daadec42b967db53292f8c0556ee",
@@ -221,6 +335,63 @@
         "terminal-themes"
       ],
       "releases": [
+        {
+          "version": "0.3.0",
+          "commit": "44f51daa3cb6621c5e159df9f14dfe350cf593db",
+          "contentHash": "9dac95852f0f2157db3868e7de7f3083e09a10f58d1b45abe3d992ed0c176413",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Cretaceous for Orca",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Cretaceous"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Cretaceous"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/cretaceous-theme/images/cover.png",
+              "alt": "Cretaceous for Orca: a plum editor window with teal, crimson and gold code in front of a volcano and a long-necked dinosaur at dusk",
+              "sha256": "bc4aeb4d009245c4a1abc6af2e08fbfbc54520776b5002c8d047815e6b5713c2",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/cretaceous-theme/images/editor.png",
+                "alt": "Editor with a file tree, TypeScript in crimson, teal, gold and violet, and a terminal panel below",
+                "sha256": "81834bfe14dca9f4b82b54dfdfd80ce961a2787e607999804c11a7a94ad2298f",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/cretaceous-theme/images/diff.png",
+                "alt": "Side-by-side diff with deep teal added rows and rust removed rows, readable code colors and highlighted changed words",
+                "sha256": "29f728950797058c87e1488fe1be83917b3e326c1cb60cf81df656e918ab817f",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/cretaceous-theme/images/terminal.png",
+                "alt": "Terminal running tests and git status beside swatches of all sixteen terminal colors",
+                "sha256": "711f32d9bd0c02bedc2fcdacc970738474fbcd265e998d088113a8bc36e667b9",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/cretaceous-theme/images/palette.png",
+                "alt": "The Cretaceous palette with each color role and hex value",
+                "sha256": "82c06d00931b9a5ccd705b92ab2f69853a189aaa5d8769a838c88b85c4828664",
+                "width": 2560,
+                "height": 1600
+              }
+            ]
+          }
+        },
         {
           "version": "0.2.0",
           "commit": "6e1b0172818cd2143678d03210c7b9bcbf3fc5cd",
