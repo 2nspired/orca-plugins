@@ -9,7 +9,7 @@ can install only the ones you want.
 
 | Plugin | What it is | Version |
 |---|---|---|
-| [Kurzgesagt for Orca](plugins/kurzgesagt-theme) | A bright night-sky app, syntax and terminal theme | 0.3.0 |
+| [Kurzgesagt for Orca](plugins/kurzgesagt-theme) | A bright night-sky app, syntax and terminal theme | 0.3.1 |
 
 ![Kurzgesagt theme in the editor](plugins/kurzgesagt-theme/images/editor.png)
 

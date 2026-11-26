@@ -53,3 +53,4 @@ magenta `#ff5fb0`, cyan `#3ee0d0`) with lighter bright variants.
 - 2026-11-26: v0.2 brightened surfaces and muted text; v0.1 read as too dark in use.
 - 2026-11-26: v0.2.1 stronger diff tints (30% rows, 45% changed words) so added/removed read as green/red instead of grey/purple.
 - 2026-11-26: v0.2.2 dark, nearly solid diff rows. The 30% tints in v0.2.1 lightened rows and pushed code colors below 4.5:1 (reported "hard to read"); verify now checks every syntax color on diff rows.
+- 2026-11-26: v0.3.1 diff gutters medium green `#255635d9` / raspberry `#931f3cd9`. The solid bright gutters in 0.2.2 made line numbers unreadable (1.2:1); verify now checks line numbers on the gutter.

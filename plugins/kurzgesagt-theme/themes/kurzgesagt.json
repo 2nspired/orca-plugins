@@ -73,11 +73,11 @@
     "--diff-added": "#7ee05a",
     "--diff-added-background": "#12301cd9",
     "--diff-added-emphasis": "#235233d9",
-    "--diff-added-gutter": "#7ee05a",
+    "--diff-added-gutter": "#255635d9",
     "--diff-removed": "#ff4f6d",
     "--diff-removed-background": "#5a071cd9",
     "--diff-removed-emphasis": "#86273fd9",
-    "--diff-removed-gutter": "#ff4f6d",
+    "--diff-removed-gutter": "#931f3cd9",
 
     "--git-decoration-added": "#9ef25a",
     "--git-decoration-modified": "#ffc93c",

@@ -188,6 +188,19 @@ if (theme) {
   minContrast('[role] --muted-foreground on --secondary', t['--muted-foreground'], t['--secondary'], 4.5);
   // Outline buttons sit on --secondary and hover to --accent, so the two must differ.
   check(t['--secondary'] !== t['--accent'], '[role] --secondary must differ from --accent (outline button hover would be invisible)');
+  // The diff gutter sits behind the line numbers (Monaco draws them in --muted-foreground, the
+  // current line in --foreground), so both must stay readable on it. It must also stand out from
+  // the row so changed lines are easy to spot.
+  for (const side of ['added', 'removed']) {
+    const gutter = t[`--diff-${side}-gutter`], row = t[`--diff-${side}-background`], surf = t['--editor-surface'];
+    minContrast(`[role] line numbers (--muted-foreground) on --diff-${side}-gutter`, t['--muted-foreground'], gutter, 4.5, surf);
+    minContrast(`[role] current line number (--foreground) on --diff-${side}-gutter`, t['--foreground'], gutter, 4.5, surf);
+    if (HEX.test(gutter ?? '') && HEX.test(row ?? '') && HEX.test(surf ?? '')) {
+      const s = hexToRgba(surf);
+      const ratio = contrast(blend(hexToRgba(gutter), s), blend(hexToRgba(row), s));
+      check(ratio >= 1.25, `[role] --diff-${side}-gutter must stand out from --diff-${side}-background (${ratio.toFixed(2)} < 1.25)`);
+    }
+  }
   // Word-level diff highlights must be stronger than the row tint, or changed words can't be seen.
   for (const side of ['added', 'removed']) {
     const row = t[`--diff-${side}-background`], word = t[`--diff-${side}-emphasis`];
