@@ -40,7 +40,7 @@ Local data-only plugin in `plugins/kurzgesagt-theme/`, loaded through Orca's dev
 | Numbers / constants | `#ffc93c` | Kurzgesagt yellow |
 | Types / classes | `#ff8a3d` | Kurzgesagt orange |
 | Comments | `#aaa6e6` italic | soft lavender |
-| Diff added / removed | `#7ee05a` / `#ff4f6d`; row tints `#6ee05a4d` / `#ff4f5a4d`, changed words `…73` | tints at 30% so they stay green/red over violet |
+| Diff added / removed | markers `#7ee05a` / `#ff4f6d`; rows `#12301cd9` / `#5a071cd9`; changed words `#235233d9` / `#86273fd9` | dark, nearly solid so every code color stays at 4.5:1 inside diffs |
 
 Terminal: background `#24166e`, foreground `#f3eeff`, cursor `#fca503`; ANSI colors use the
 accents above (red `#ff4f6d`, green `#8ee05a`, yellow `#ffc93c`, blue `#6c8cff`,
@@ -52,3 +52,4 @@ magenta `#ff5fb0`, cyan `#3ee0d0`) with lighter bright variants.
 - How to register the folder as a dev plugin path, and confirming Orca loads it.
 - 2026-11-26: v0.2 brightened surfaces and muted text; v0.1 read as too dark in use.
 - 2026-11-26: v0.2.1 stronger diff tints (30% rows, 45% changed words) so added/removed read as green/red instead of grey/purple.
+- 2026-11-26: v0.2.2 dark, nearly solid diff rows. The 30% tints in v0.2.1 lightened rows and pushed code colors below 4.5:1 (reported "hard to read"); verify now checks every syntax color on diff rows.

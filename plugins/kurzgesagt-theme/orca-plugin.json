@@ -3,7 +3,7 @@
   "manifestVersion": 2,
   "id": "kurzgesagt-theme",
   "name": "Kurzgesagt for Orca",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "execution": "data",
   "description": "Kurzgesagt-inspired dark app, syntax and terminal theme.",
   "license": "MIT",
@@ -38,7 +38,7 @@
     },
     {
       "path": "images/diff.png",
-      "alt": "Side-by-side diff with tinted changed rows and stronger highlights on the exact words that changed"
+      "alt": "Side-by-side diff with deep red and green rows, readable code colors and highlighted changed words"
     },
     {
       "path": "images/terminal.png",

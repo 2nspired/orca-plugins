@@ -135,6 +135,11 @@ if (theme) {
     check(HEX.test(rule.settings?.foreground ?? ''), `${label}: settings.foreground must be lowercase hex`);
     if (rule.settings?.fontStyle !== undefined) check(FONT_STYLE.test(rule.settings.fontStyle), `${label}: bad fontStyle "${rule.settings.fontStyle}"`);
     minContrast(`${label} on --editor-surface`, rule.settings?.foreground, t['--editor-surface'], 4.5);
+    // Code stays readable inside diffs: full contrast on changed rows, 3:1 on changed-word highlights.
+    for (const side of ['added', 'removed']) {
+      minContrast(`${label} on --diff-${side}-background`, rule.settings?.foreground, t[`--diff-${side}-background`], 4.5, t['--editor-surface']);
+      minContrast(`${label} on --diff-${side}-emphasis`, rule.settings?.foreground, t[`--diff-${side}-emphasis`], 3, t['--editor-surface']);
+    }
   }
 
   const text = [
@@ -186,8 +191,11 @@ if (theme) {
   // Word-level diff highlights must be stronger than the row tint, or changed words can't be seen.
   for (const side of ['added', 'removed']) {
     const row = t[`--diff-${side}-background`], word = t[`--diff-${side}-emphasis`];
-    if (HEX.test(row ?? '') && HEX.test(word ?? '')) {
-      check(hexToRgba(word).a > hexToRgba(row).a, `[role] --diff-${side}-emphasis must be stronger than --diff-${side}-background`);
+    if (HEX.test(row ?? '') && HEX.test(word ?? '') && HEX.test(t['--editor-surface'] ?? '')) {
+      // Compare what's painted: both laid over the editor surface.
+      const surface = hexToRgba(t['--editor-surface']);
+      const ratio = contrast(blend(hexToRgba(word), surface), blend(hexToRgba(row), surface));
+      check(ratio >= 1.25, `[role] --diff-${side}-emphasis must stand out from --diff-${side}-background (${ratio.toFixed(2)} < 1.25)`);
     }
   }
 }
