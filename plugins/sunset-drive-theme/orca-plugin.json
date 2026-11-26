@@ -1,0 +1,53 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "sunset-drive-theme",
+  "name": "Sunset Drive for Orca",
+  "version": "0.1.0",
+  "execution": "data",
+  "description": "Synthwave sunset dark theme: navy night, sun-gold highlight and vivid pink, blue and yellow code.",
+  "license": "MIT",
+  "repository": "https://github.com/2nspired/orca-plugins/tree/main/plugins/sunset-drive-theme",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "sunset-drive",
+        "title": "Sunset Drive",
+        "path": "themes/sunset-drive.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "sunset-drive",
+        "title": "Sunset Drive",
+        "path": "terminal/sunset-drive.json"
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Sunset Drive for Orca: a navy editor window with pink, yellow and blue code in front of a striped synthwave sun over the sea"
+  },
+  "screenshots": [
+    {
+      "path": "images/editor.png",
+      "alt": "Editor with a file tree, TypeScript in pink, blue, yellow and orange, and a terminal panel below"
+    },
+    {
+      "path": "images/diff.png",
+      "alt": "Side-by-side diff with deep red and green rows and readable code colors"
+    },
+    {
+      "path": "images/terminal.png",
+      "alt": "Terminal running tests and git status beside swatches of all sixteen terminal colors"
+    },
+    {
+      "path": "images/palette.png",
+      "alt": "The Sunset Drive palette with each color role and hex value"
+    }
+  ]
+}

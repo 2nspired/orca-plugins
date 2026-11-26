@@ -10,8 +10,9 @@ can install only the ones you want.
 | Plugin | What it is | Version |
 |---|---|---|
 | [Kurzgesagt for Orca](plugins/kurzgesagt-theme) | A bright night-sky app, syntax and terminal theme | 0.3.1 |
+| [Sunset Drive for Orca](plugins/sunset-drive-theme) | A synthwave sunset app, syntax and terminal theme | 0.1.0 |
 
-![Kurzgesagt theme in the editor](plugins/kurzgesagt-theme/images/editor.png)
+[![Sunset Drive for Orca](plugins/sunset-drive-theme/images/cover.png)](plugins/sunset-drive-theme)
 
 ## Install
 

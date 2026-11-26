@@ -13,7 +13,7 @@ const REPO = resolve(HERE, '../../..');
 const PLUGIN = join(REPO, 'plugins/kurzgesagt-theme');
 const BUILD = join(HERE, 'build');
 const OUT = join(PLUGIN, 'images');
-const FONTS = pathToFileURL(join(HERE, 'fonts')).href;
+const FONTS = pathToFileURL(join(REPO, 'docs/shared/fonts')).href;
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const theme = JSON.parse(readFileSync(join(PLUGIN, 'themes/kurzgesagt.json'), 'utf8'));
