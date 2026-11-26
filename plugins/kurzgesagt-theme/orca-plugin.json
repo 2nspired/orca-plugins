@@ -1,0 +1,52 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "kurzgesagt-theme",
+  "name": "Kurzgesagt for Orca",
+  "version": "0.2.0",
+  "execution": "data",
+  "description": "Kurzgesagt-inspired dark app, syntax and terminal theme.",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "kurzgesagt",
+        "title": "Kurzgesagt",
+        "path": "themes/kurzgesagt.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "kurzgesagt",
+        "title": "Kurzgesagt",
+        "path": "terminal/kurzgesagt.json"
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Kurzgesagt for Orca: an indigo editor window with vivid syntax colors, set in a starry sky beside a gold sun"
+  },
+  "screenshots": [
+    {
+      "path": "images/editor.png",
+      "alt": "Editor with a file tree, TypeScript in pink, teal, lime and gold, and a terminal panel below"
+    },
+    {
+      "path": "images/diff.png",
+      "alt": "Side-by-side diff with tinted changed rows and stronger highlights on the exact words that changed"
+    },
+    {
+      "path": "images/terminal.png",
+      "alt": "Terminal running tests and git status, beside swatches of all sixteen terminal colors"
+    },
+    {
+      "path": "images/palette.png",
+      "alt": "The palette: each syntax color drawn as a planet with its role and hex value"
+    }
+  ]
+}

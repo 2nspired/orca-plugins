@@ -1,0 +1,4 @@
+.DS_Store
+node_modules/
+# HTML the image generators write before rendering
+docs/*/marketing/build/
