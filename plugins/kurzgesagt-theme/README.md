@@ -35,7 +35,7 @@ Fan-made and inspired by Kurzgesagt's color palette. Not affiliated with Kurzges
    It catches misspelled token names (Orca ignores those silently), colors Orca would
    swap out at paint time, text below 4.5:1 contrast, and images outside the store's limits.
 3. Run `node docs/kurzgesagt-theme/marketing/render.mjs` to re-render the images in the new colors.
-4. In Orca, switch to another theme and back. Restart Orca if it still looks the same.
+4. Quit Orca with Cmd+Q and reopen it. Orca caches development plugins, so switching themes alone keeps showing the old colors.
 
 Main colors: editor `#24166e`, sidebar `#1b0f5a`, gold highlight `#fca503`, muted text `#b3b0ec`.
 Syntax: keywords `#ff4f8b`, strings `#9ef25a`, functions `#3ee0d0`, numbers `#ffc93c`, types `#ff8a3d`.
