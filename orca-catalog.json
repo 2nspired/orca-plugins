@@ -20,8 +20,8 @@
       "releases": [
         {
           "version": "0.4.0",
-          "commit": "44f51daa3cb6621c5e159df9f14dfe350cf593db",
-          "contentHash": "79af065c691d32e0f2e92340e2c506e4795bf2fca7c628f63e68b123d81d52fe",
+          "commit": "f8c69c291d6157f052089d692064ebf3e3793862",
+          "contentHash": "f8d791725d10f6ee3a6692e78e0fceb0387625587ee929e250b7988c1f24f603",
           "execution": "data",
           "minimumOrca": "1.4.246",
           "name": "Kurzgesagt for Orca",
@@ -74,120 +74,6 @@
               }
             ]
           }
-        },
-        {
-          "version": "0.3.1",
-          "commit": "fb3403d215a119a8046bc03bf14cfd5638d103f9",
-          "contentHash": "16bb59e4e01856689fa69e00bfa330e343767b96d53fb6b91cd85f02852df198",
-          "execution": "data",
-          "minimumOrca": "1.4.246",
-          "name": "Kurzgesagt for Orca",
-          "contributes": [
-            {
-              "kind": "themes",
-              "name": "Kurzgesagt"
-            },
-            {
-              "kind": "terminalThemes",
-              "name": "Kurzgesagt"
-            }
-          ],
-          "images": {
-            "cover": {
-              "path": "plugins/kurzgesagt-theme/images/cover.png",
-              "alt": "Kurzgesagt for Orca: an indigo editor window with vivid syntax colors, set in a starry sky beside a gold sun",
-              "sha256": "2c05cd878dc8fec3fdb54516fc1e4e75db18df7d91c2681428b12598dea90227",
-              "width": 1600,
-              "height": 1000
-            },
-            "screenshots": [
-              {
-                "path": "plugins/kurzgesagt-theme/images/editor.png",
-                "alt": "Editor with a file tree, TypeScript in pink, teal, lime and gold, and a terminal panel below",
-                "sha256": "39ad7b7e7708098d7a2e813373eb4e418694fb8796fef7af64b491c4d2d736bd",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/kurzgesagt-theme/images/diff.png",
-                "alt": "Side-by-side diff with deep red and green rows, readable code colors and highlighted changed words",
-                "sha256": "e1888ddb3b6a97869f9c8a7a8aa0627b524d5a0e7a09073ed0c0b26bdcfa426c",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/kurzgesagt-theme/images/terminal.png",
-                "alt": "Terminal running tests and git status, beside swatches of all sixteen terminal colors",
-                "sha256": "5161996cc69477d4ee9bddea90aebbd304a158f6a4c259bb1b6a5bdde3182386",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/kurzgesagt-theme/images/palette.png",
-                "alt": "The palette: each syntax color drawn as a planet with its role and hex value",
-                "sha256": "cbeb6eb53b7949e5d54dd3e29bc4b13bba7b4c99b27680ec95420d228aeacc27",
-                "width": 2560,
-                "height": 1600
-              }
-            ]
-          }
-        },
-        {
-          "version": "0.3.0",
-          "commit": "98145ebdea5737fbaccf4c02a55df792f3817da2",
-          "contentHash": "90c0bbdbbbc34f8940e9d35c6bfffdefb73ea58ec649b6f815663b73bf774c37",
-          "execution": "data",
-          "minimumOrca": "1.4.246",
-          "name": "Kurzgesagt for Orca",
-          "contributes": [
-            {
-              "kind": "themes",
-              "name": "Kurzgesagt"
-            },
-            {
-              "kind": "terminalThemes",
-              "name": "Kurzgesagt"
-            }
-          ],
-          "images": {
-            "cover": {
-              "path": "plugins/kurzgesagt-theme/images/cover.png",
-              "alt": "Kurzgesagt for Orca: an indigo editor window with vivid syntax colors, set in a starry sky beside a gold sun",
-              "sha256": "2c05cd878dc8fec3fdb54516fc1e4e75db18df7d91c2681428b12598dea90227",
-              "width": 1600,
-              "height": 1000
-            },
-            "screenshots": [
-              {
-                "path": "plugins/kurzgesagt-theme/images/editor.png",
-                "alt": "Editor with a file tree, TypeScript in pink, teal, lime and gold, and a terminal panel below",
-                "sha256": "39ad7b7e7708098d7a2e813373eb4e418694fb8796fef7af64b491c4d2d736bd",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/kurzgesagt-theme/images/diff.png",
-                "alt": "Side-by-side diff with deep red and green rows, readable code colors and highlighted changed words",
-                "sha256": "e1888ddb3b6a97869f9c8a7a8aa0627b524d5a0e7a09073ed0c0b26bdcfa426c",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/kurzgesagt-theme/images/terminal.png",
-                "alt": "Terminal running tests and git status, beside swatches of all sixteen terminal colors",
-                "sha256": "5161996cc69477d4ee9bddea90aebbd304a158f6a4c259bb1b6a5bdde3182386",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/kurzgesagt-theme/images/palette.png",
-                "alt": "The palette: each syntax color drawn as a planet with its role and hex value",
-                "sha256": "cbeb6eb53b7949e5d54dd3e29bc4b13bba7b4c99b27680ec95420d228aeacc27",
-                "width": 2560,
-                "height": 1600
-              }
-            ]
-          }
         }
       ]
     },
@@ -207,8 +93,8 @@
       "releases": [
         {
           "version": "0.2.0",
-          "commit": "44f51daa3cb6621c5e159df9f14dfe350cf593db",
-          "contentHash": "9d154ccd10bb74426099e923c687700b191ea995ebaedea3512d881874b828ad",
+          "commit": "f8c69c291d6157f052089d692064ebf3e3793862",
+          "contentHash": "c38171def93afc7fae49c87c4ca7e8d2bb9bbd9dc7b473bc7e3a57b0cb223fad",
           "execution": "data",
           "minimumOrca": "1.4.246",
           "name": "Sunset Drive for Orca",
@@ -261,63 +147,6 @@
               }
             ]
           }
-        },
-        {
-          "version": "0.1.0",
-          "commit": "219fabd58b63daadec42b967db53292f8c0556ee",
-          "contentHash": "dbf277ec426ae9a6e84de62633bee041fe091510d4c6bc16cbb24ef4e03e1382",
-          "execution": "data",
-          "minimumOrca": "1.4.246",
-          "name": "Sunset Drive for Orca",
-          "contributes": [
-            {
-              "kind": "themes",
-              "name": "Sunset Drive"
-            },
-            {
-              "kind": "terminalThemes",
-              "name": "Sunset Drive"
-            }
-          ],
-          "images": {
-            "cover": {
-              "path": "plugins/sunset-drive-theme/images/cover.png",
-              "alt": "Sunset Drive for Orca: a navy editor window with pink, yellow and blue code in front of a striped synthwave sun over the sea",
-              "sha256": "095447483a9f845d6fc9d46d33ca1a1da9fe43cacae4d07092185e1778ad5183",
-              "width": 1600,
-              "height": 1000
-            },
-            "screenshots": [
-              {
-                "path": "plugins/sunset-drive-theme/images/editor.png",
-                "alt": "Editor with a file tree, TypeScript in pink, blue, yellow and orange, and a terminal panel below",
-                "sha256": "b767302a707ebc6dca94c14883749e0abbc26966eb8f532b4cb456da66783feb",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/sunset-drive-theme/images/diff.png",
-                "alt": "Side-by-side diff with deep red and green rows and readable code colors",
-                "sha256": "556fd47865ec9194e235fa24418d59e3924100ab2f48f5ec572c6e0f017130e1",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/sunset-drive-theme/images/terminal.png",
-                "alt": "Terminal running tests and git status beside swatches of all sixteen terminal colors",
-                "sha256": "6117e5fd93d4802e5ff51ba880eb119534689dbc28f0ce483a4fc3c416905592",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/sunset-drive-theme/images/palette.png",
-                "alt": "The Sunset Drive palette with each color role and hex value",
-                "sha256": "6278666b876a0a4ff2f5c8eede3f5dd36c1ceec25d6908c4a4ad2b1501a0184b",
-                "width": 2560,
-                "height": 1600
-              }
-            ]
-          }
         }
       ]
     },
@@ -337,8 +166,8 @@
       "releases": [
         {
           "version": "0.3.0",
-          "commit": "44f51daa3cb6621c5e159df9f14dfe350cf593db",
-          "contentHash": "9dac95852f0f2157db3868e7de7f3083e09a10f58d1b45abe3d992ed0c176413",
+          "commit": "f8c69c291d6157f052089d692064ebf3e3793862",
+          "contentHash": "a812ef5c57372f73758c4b39018fbaf966b2fa915bb24f5955383c27323e6692",
           "execution": "data",
           "minimumOrca": "1.4.246",
           "name": "Cretaceous for Orca",
@@ -386,120 +215,6 @@
                 "path": "plugins/cretaceous-theme/images/palette.png",
                 "alt": "The Cretaceous palette with each color role and hex value",
                 "sha256": "82c06d00931b9a5ccd705b92ab2f69853a189aaa5d8769a838c88b85c4828664",
-                "width": 2560,
-                "height": 1600
-              }
-            ]
-          }
-        },
-        {
-          "version": "0.2.0",
-          "commit": "6e1b0172818cd2143678d03210c7b9bcbf3fc5cd",
-          "contentHash": "64fd6e8354186ccaf09d256211643fbd8c42c6e1280d05a14ee13bce5f77447d",
-          "execution": "data",
-          "minimumOrca": "1.4.246",
-          "name": "Cretaceous for Orca",
-          "contributes": [
-            {
-              "kind": "themes",
-              "name": "Cretaceous"
-            },
-            {
-              "kind": "terminalThemes",
-              "name": "Cretaceous"
-            }
-          ],
-          "images": {
-            "cover": {
-              "path": "plugins/cretaceous-theme/images/cover.png",
-              "alt": "Cretaceous for Orca: a plum editor window with teal, crimson and gold code in front of a volcano and a long-necked dinosaur at dusk",
-              "sha256": "f98df898713147eb2f745d1a1f21c14045e58ad58fb075bf83f46cc1781e7ecd",
-              "width": 1600,
-              "height": 1000
-            },
-            "screenshots": [
-              {
-                "path": "plugins/cretaceous-theme/images/editor.png",
-                "alt": "Editor with a file tree, TypeScript in crimson, teal, gold and violet, and a terminal panel below",
-                "sha256": "576ff98b91504d8db402e57ea8513cb6a4c3304bf9b9b1e497a3a93065ca074e",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/cretaceous-theme/images/diff.png",
-                "alt": "Side-by-side diff with deep red and green rows and readable code colors",
-                "sha256": "f7924993f37cfdd64789e39fafc79eb247ea60152812d5bd2c709110fcc38cc7",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/cretaceous-theme/images/terminal.png",
-                "alt": "Terminal running tests and git status beside swatches of all sixteen terminal colors",
-                "sha256": "711f32d9bd0c02bedc2fcdacc970738474fbcd265e998d088113a8bc36e667b9",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/cretaceous-theme/images/palette.png",
-                "alt": "The Cretaceous palette with each color role and hex value",
-                "sha256": "35a406b6b432d0332c21ce19b25e9c2da8bf2fa237d0e2d32bc881b7c2520001",
-                "width": 2560,
-                "height": 1600
-              }
-            ]
-          }
-        },
-        {
-          "version": "0.1.0",
-          "commit": "48cb361d4f1e01a646a52dc2d7e1f7a489e879db",
-          "contentHash": "0a41ab051964af6565661b8dc295d705ba3666a9a18efb9dece6505c7165ee66",
-          "execution": "data",
-          "minimumOrca": "1.4.246",
-          "name": "Cretaceous for Orca",
-          "contributes": [
-            {
-              "kind": "themes",
-              "name": "Cretaceous"
-            },
-            {
-              "kind": "terminalThemes",
-              "name": "Cretaceous"
-            }
-          ],
-          "images": {
-            "cover": {
-              "path": "plugins/cretaceous-theme/images/cover.png",
-              "alt": "Cretaceous for Orca: a plum editor window with teal, crimson and gold code in front of a volcano and a long-necked dinosaur at dusk",
-              "sha256": "9be6b306d66654183d3d73c3ebd209ef5f722f6c989f4e7a19a063015aedd76e",
-              "width": 1600,
-              "height": 1000
-            },
-            "screenshots": [
-              {
-                "path": "plugins/cretaceous-theme/images/editor.png",
-                "alt": "Editor with a file tree, TypeScript in crimson, teal, gold and violet, and a terminal panel below",
-                "sha256": "f249123dd70df62d269cee1c343ff23c4e37fcaad341d2f4c12efae83f020a0b",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/cretaceous-theme/images/diff.png",
-                "alt": "Side-by-side diff with deep red and green rows and readable code colors",
-                "sha256": "3ca1195bf4748a51e3cf5204994a8b3aa1cd4eaba2ef8497831928e3ad068a58",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/cretaceous-theme/images/terminal.png",
-                "alt": "Terminal running tests and git status beside swatches of all sixteen terminal colors",
-                "sha256": "e1a26a722263340a8239bf28aec8235d3d280f11f45667e7650caa2165dbfd0d",
-                "width": 2560,
-                "height": 1600
-              },
-              {
-                "path": "plugins/cretaceous-theme/images/palette.png",
-                "alt": "The Cretaceous palette with each color role and hex value",
-                "sha256": "fe04c5efc2f80b90a428e010567b0481320fd2b27ef2b44774a7433b1b3c641d",
                 "width": 2560,
                 "height": 1600
               }
