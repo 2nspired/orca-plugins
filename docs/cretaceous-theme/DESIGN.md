@@ -33,3 +33,11 @@ was only a color reference and is not shipped.
 
 Diff rows, changed-word boxes and gutters reuse the dark green and red that already pass every
 check; the checker confirms them on plum.
+
+## 0.2.0 readability pass (2026-11-26)
+Contrast already passed; the problems were relationships between colors. Too many pinks
+(keywords, properties, operators, comments), purple-on-purple comments and types, and a darker
+background than the other themes. Changes: background `#34153c` → `#3d1a48` (same brightness as
+Kurzgesagt and Sunset Drive) with surfaces stepped up; keywords `#ff6f61` coral; properties
+`#9fd4ff` sky; operators `#ffb08a` peach; comments `#c9b39f` sandstone; types `#d9b0ff` lavender;
+error/deleted red `#ff6b75` to stay above 4.5:1 on the brighter plum.

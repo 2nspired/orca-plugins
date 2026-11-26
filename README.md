@@ -11,7 +11,7 @@ can install only the ones you want.
 |---|---|---|
 | [Kurzgesagt for Orca](plugins/kurzgesagt-theme) | A bright night-sky app, syntax and terminal theme | 0.3.1 |
 | [Sunset Drive for Orca](plugins/sunset-drive-theme) | A synthwave sunset app, syntax and terminal theme | 0.1.0 |
-| [Cretaceous for Orca](plugins/cretaceous-theme) | A prehistoric dusk app, syntax and terminal theme | 0.1.0 |
+| [Cretaceous for Orca](plugins/cretaceous-theme) | A prehistoric dusk app, syntax and terminal theme | 0.2.0 |
 
 [![Sunset Drive for Orca](plugins/sunset-drive-theme/images/cover.png)](plugins/sunset-drive-theme)
 

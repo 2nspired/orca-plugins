@@ -3,9 +3,9 @@
   "manifestVersion": 2,
   "id": "cretaceous-theme",
   "name": "Cretaceous for Orca",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "execution": "data",
-  "description": "Prehistoric dusk dark theme: deep plum, a teal highlight and vivid crimson, gold and violet code.",
+  "description": "Prehistoric dusk dark theme: deep plum, a teal highlight and vivid coral, gold, sky and lavender code.",
   "license": "MIT",
   "repository": "https://github.com/2nspired/orca-plugins/tree/main/plugins/cretaceous-theme",
   "engines": {

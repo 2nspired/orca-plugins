@@ -3,7 +3,7 @@
 ![Cretaceous for Orca](images/cover.png)
 
 A prehistoric dusk theme for [Orca](https://github.com/stablyai/orca): deep plum surfaces, a
-teal highlight, and crimson, gold, sand and violet code colors. Red stays reserved for errors
+teal highlight, and coral, gold, sand, sky and lavender code colors. Red stays reserved for errors
 and removed lines. It includes an app theme, syntax colors and a matching terminal theme.
 
 Every text color is checked against its background, including code inside diffs and line
@@ -36,16 +36,16 @@ Requires Orca 1.4.246 or newer.
 
 | Role | Color |
 |---|---|
-| Editor background | `#34153c` |
-| Sidebar and tab bar | `#26102d` |
+| Editor background | `#3d1a48` |
+| Sidebar and tab bar | `#2e1236` |
 | Highlight (focus, active tab, buttons) | `#47d6c4` |
 | Text / muted text | `#fbefe4` / `#d9b3c6` |
-| Keywords | `#ff5a6e` |
+| Keywords | `#ff6f61` |
 | Strings | `#ffcf6b` |
 | Functions and links | `#4fd8c8` |
 | Numbers and constants | `#ffa36b` |
-| Types and classes | `#c98bff` |
-| Comments | `#c79bb8` |
+| Types and classes | `#d9b0ff` |
+| Comments | `#c9b39f` |
 
 ## Customize
 

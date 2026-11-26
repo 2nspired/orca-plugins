@@ -268,7 +268,7 @@ shots.cover = { w: 1600, h: 1000, scale: 1, html: page(1600, 1000, `
     <h1 style="font-size:96px">Cretaceous<br>for Orca</h1>
     <p class="lede" style="font-size:25px;margin-top:28px;max-width:470px">A prehistoric dusk theme: deep plum, a teal highlight and vivid code colors.</p>
     <div style="display:flex;flex-wrap:wrap;gap:18px 26px;margin-top:44px">
-      ${[['Teal', T['--primary']], ['Crimson', S.keyword], ['Gold', S.string], ['Violet', S.type], ['Sand', S.number]].map(([n, c]) => `<span class="chip"><i style="background:${c}"></i>${n}</span>`).join('')}
+      ${[['Teal', T['--primary']], ['Coral', S.keyword], ['Gold', S.string], ['Violet', S.type], ['Sand', S.number]].map(([n, c]) => `<span class="chip"><i style="background:${c}"></i>${n}</span>`).join('')}
     </div>
   </div>
   <div class="win" style="left:690px;top:560px;width:1000px;height:600px;--side:220px;transform:rotate(-2.5deg)">
