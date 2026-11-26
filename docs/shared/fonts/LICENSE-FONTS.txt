@@ -1,2 +1,2 @@
-Bricolage Grotesque and JetBrains Mono, both SIL Open Font License 1.1 (https://openfontlicense.org).
-Latin subsets downloaded from Google Fonts; used only to render the marketing images.
+Bricolage Grotesque, JetBrains Mono and Fraunces, all SIL Open Font License 1.1 (https://openfontlicense.org).
+Latin subsets downloaded from Google Fonts and Fontsource; used only to render the marketing images.

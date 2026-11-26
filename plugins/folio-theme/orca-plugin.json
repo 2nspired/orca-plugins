@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "folio-theme",
+  "name": "Folio for Orca",
+  "version": "0.1.0",
+  "execution": "data",
+  "description": "Paper light and dark themes: ivory and lamp-lit pages, ink-toned code, soft measured contrast and a highlighter for selections.",
+  "license": "MIT",
+  "repository": "https://github.com/2nspired/orca-plugins/tree/main/plugins/folio-theme",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "folio-light",
+        "title": "Folio Light",
+        "path": "themes/folio-light.json"
+      },
+      {
+        "id": "folio-dark",
+        "title": "Folio Dark",
+        "path": "themes/folio-dark.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "folio-light",
+        "title": "Folio Light",
+        "path": "terminal/folio-light.json"
+      },
+      {
+        "id": "folio-dark",
+        "title": "Folio Dark",
+        "path": "terminal/folio-dark.json"
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Folio for Orca: the same code on an ivory page in Folio Light and a lamp-lit brown page in Folio Dark, each with a yellow highlighter selection"
+  },
+  "screenshots": [
+    {
+      "path": "images/light.png",
+      "alt": "Folio Light: editor, file tree and terminal on an ivory page with oxblood, indigo, viridian, plum and sepia code"
+    },
+    {
+      "path": "images/dark.png",
+      "alt": "Folio Dark: editor, file tree and terminal on a warm brown page with rose, soft blue, sage, lilac and amber code"
+    },
+    {
+      "path": "images/diff.png",
+      "alt": "Side-by-side diffs in both variants with blue added rows and rust removed rows"
+    },
+    {
+      "path": "images/palette.png",
+      "alt": "Specimen sheet of every Folio ink in both variants, with hex values and APCA contrast"
+    }
+  ]
+}

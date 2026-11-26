@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "mode": "dark",
+  "terminal": {
+    "background": "#2c241c",
+    "foreground": "#eadec5",
+    "cursor": "#e2b45f",
+    "cursorAccent": "#2c241c",
+    "selectionBackground": "#40362b",
+    "red": "#f0946f",
+    "brightRed": "#ffb196",
+    "green": "#8fd6c4",
+    "brightGreen": "#c2e5bc",
+    "yellow": "#e2bf64",
+    "brightYellow": "#f6cf8a",
+    "blue": "#a6bff5",
+    "brightBlue": "#bfd6f3",
+    "magenta": "#d9a6d6",
+    "brightMagenta": "#ecc4e9",
+    "cyan": "#7dcfdc",
+    "brightCyan": "#afe2dc",
+    "black": "#4d4234",
+    "white": "#cfc2a9",
+    "brightBlack": "#8a7b64",
+    "brightWhite": "#f2e8d4"
+  }
+}
