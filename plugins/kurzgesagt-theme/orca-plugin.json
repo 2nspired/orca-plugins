@@ -3,7 +3,7 @@
   "manifestVersion": 2,
   "id": "kurzgesagt-theme",
   "name": "Kurzgesagt for Orca",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "execution": "data",
   "description": "Kurzgesagt-inspired dark app, syntax and terminal theme.",
   "license": "MIT",

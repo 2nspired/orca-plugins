@@ -40,7 +40,7 @@ Local data-only plugin in `plugins/kurzgesagt-theme/`, loaded through Orca's dev
 | Numbers / constants | `#ffc93c` | Kurzgesagt yellow |
 | Types / classes | `#ff8a3d` | Kurzgesagt orange |
 | Comments | `#aaa6e6` italic | soft lavender |
-| Diff added / removed | `#7ee05a` / `#ff4f6d` | |
+| Diff added / removed | `#7ee05a` / `#ff4f6d`; row tints `#6ee05a4d` / `#ff4f5a4d`, changed words `…73` | tints at 30% so they stay green/red over violet |
 
 Terminal: background `#24166e`, foreground `#f3eeff`, cursor `#fca503`; ANSI colors use the
 accents above (red `#ff4f6d`, green `#8ee05a`, yellow `#ffc93c`, blue `#6c8cff`,
@@ -51,3 +51,4 @@ magenta `#ff5fb0`, cyan `#3ee0d0`) with lighter bright variants.
 - Checking that main and muted text are readable on every surface (aim for WCAG AA, 4.5:1).
 - How to register the folder as a dev plugin path, and confirming Orca loads it.
 - 2026-11-26: v0.2 brightened surfaces and muted text; v0.1 read as too dark in use.
+- 2026-11-26: v0.2.1 stronger diff tints (30% rows, 45% changed words) so added/removed read as green/red instead of grey/purple.
