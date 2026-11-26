@@ -11,7 +11,9 @@ if (!process.argv[2]) {
 const ROOT = resolve(process.argv[2]);
 const failures = [];
 let passed = 0;
-const check = (ok, message) => (ok ? passed++ : failures.push(message));
+let PREFIX = ''; // set to "[Theme title] " when a plugin contributes several themes
+const fail = (message) => failures.push(PREFIX + message);
+const check = (ok, message) => (ok ? passed++ : fail(message));
 
 // Copied from Orca 1.4.277: out/shared/plugins/artifacts/plugin-theme-artifact.js (PLUGIN_APP_THEME_TOKENS).
 // Orca drops any token name not on this list without telling you.
@@ -42,23 +44,45 @@ export function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
+// ---- APCA (Accessible Perceptual Contrast Algorithm), APCA-W3 0.0.98G-4g constants ----
+// Perceptual lightness contrast, the WCAG 3 candidate. Unlike the WCAG 2 ratio it treats dark-on-light
+// and light-on-dark differently. Returns Lc: positive for dark text on light, negative for light on dark.
+export function apcaLc(text, background) {
+  const Y = ({ r, g, b }) => {
+    let y = 0.2126729 * (r / 255) ** 2.4 + 0.7151522 * (g / 255) ** 2.4 + 0.072175 * (b / 255) ** 2.4;
+    return y < 0.022 ? y + (0.022 - y) ** 1.414 : y;
+  };
+  const yt = Y(text), yb = Y(background);
+  if (Math.abs(yb - yt) < 0.0005) return 0;
+  if (yb > yt) { const s = (yb ** 0.56 - yt ** 0.57) * 1.14; return s < 0.1 ? 0 : (s - 0.027) * 100; }
+  const s = (yb ** 0.65 - yt ** 0.62) * 1.14;
+  return s > -0.1 ? 0 : (s + 0.027) * 100;
+}
+function minApca(label, fgHex, bgHex, min, overHex) {
+  if (!HEX.test(fgHex ?? '') || !HEX.test(bgHex ?? '') || (overHex && !HEX.test(overHex))) return fail(`apca ${label}: missing or invalid color`);
+  let bg = hexToRgba(bgHex);
+  if (overHex) bg = blend(bg, hexToRgba(overHex));
+  const lc = Math.abs(apcaLc(blend(hexToRgba(fgHex), bg), bg));
+  check(lc >= min, `apca ${label}: Lc ${lc.toFixed(1)} < ${min} (${fgHex} on ${bgHex})`);
+}
+
 function readJson(rel) {
   const path = join(ROOT, rel);
   if (!existsSync(path)) {
-    failures.push(`${rel} is missing`);
+    fail(`${rel} is missing`);
     return null;
   }
   try {
     return JSON.parse(readFileSync(path, 'utf8'));
   } catch (e) {
-    failures.push(`${rel} is not valid JSON: ${e.message}`);
+    fail(`${rel} is not valid JSON: ${e.message}`);
     return null;
   }
 }
 
 function minContrast(label, fgHex, bgHex, min, overHex) {
   if (!HEX.test(fgHex ?? '') || !HEX.test(bgHex ?? '') || (overHex && !HEX.test(overHex))) {
-    failures.push(`contrast ${label}: missing or invalid color`);
+    fail(`contrast ${label}: missing or invalid color`);
     return;
   }
   let bg = hexToRgba(bgHex);
@@ -97,9 +121,9 @@ function pngSize(path) {
 function checkImage(kind, entry, label) {
   check(typeof entry?.alt === 'string' && entry.alt.length > 0, `${label}: needs alt text`);
   const path = join(ROOT, entry?.path ?? '');
-  if (!entry?.path || !existsSync(path)) return failures.push(`${label}: file "${entry?.path}" does not exist`), 0;
+  if (!entry?.path || !existsSync(path)) return fail(`${label}: file "${entry?.path}" does not exist`), 0;
   const info = pngSize(path);
-  if (!info) return failures.push(`${label}: must be a PNG`), 0;
+  if (!info) return fail(`${label}: must be a PNG`), 0;
   const rule = IMAGE_RULES[kind];
   check(info.bytes <= rule.maxBytes, `${label}: ${info.bytes} bytes is over ${rule.maxBytes}`);
   check(info.width >= rule.minWidth && info.height >= rule.minHeight, `${label}: ${info.width}x${info.height} is under ${rule.minWidth}x${rule.minHeight}`);
@@ -115,11 +139,62 @@ if (manifest) {
   check(total <= 8 * 1024 * 1024, `images: ${total} bytes total is over 8 MB`);
 }
 
-// ---- app + syntax theme ----
-const theme = manifest?.contributes?.themes?.[0] ? readJson(manifest.contributes.themes[0].path) : null;
+// ---- color blindness ----
+// Simulates protanopia, deuteranopia and tritanopia (Machado, Oliveira & Fernandes 2009, full
+// severity) and measures how different two colors still look (CIEDE2000). Colors that carry
+// meaning (added vs removed, terminal green vs red) need ΔE >= 10, clearly different at a glance.
+// Code colors need ΔE >= 8 between each pair of the six main categories, so keywords, strings,
+// functions, numbers, types and properties stay apart for color-blind readers too.
+const CVD = {
+  protanopia: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  deuteranopia: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+  tritanopia: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]],
+};
+const toLinear = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const toGamma = (v) => 255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
+function simulate({ r, g, b }, matrix) {
+  const l = [r, g, b].map(toLinear);
+  const [R, G, B] = matrix.map((row) => toGamma(row[0] * l[0] + row[1] * l[1] + row[2] * l[2]));
+  return { r: R, g: G, b: B, a: 1 };
+}
+function toLab({ r, g, b }) {
+  const [R, G, B] = [r, g, b].map(toLinear);
+  const X = (0.4124 * R + 0.3576 * G + 0.1805 * B) / 0.95047, Y = 0.2126 * R + 0.7152 * G + 0.0722 * B, Z = (0.0193 * R + 0.1192 * G + 0.9505 * B) / 1.08883;
+  const f = (t) => (t > 216 / 24389 ? Math.cbrt(t) : (841 / 108) * t + 4 / 29);
+  return [116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))];
+}
+export function deltaE2000(c1, c2) {
+  const [L1, A1, B1] = toLab(c1), [L2, A2, B2] = toLab(c2), rad = Math.PI / 180;
+  const Cb = (Math.hypot(A1, B1) + Math.hypot(A2, B2)) / 2, G = 0.5 * (1 - Math.sqrt(Cb ** 7 / (Cb ** 7 + 25 ** 7)));
+  const a1 = A1 * (1 + G), a2 = A2 * (1 + G), C1 = Math.hypot(a1, B1), C2 = Math.hypot(a2, B2);
+  const hue = (x, y) => (x === 0 && y === 0 ? 0 : (Math.atan2(y, x) / rad + 360) % 360);
+  const h1 = hue(a1, B1), h2 = hue(a2, B2);
+  let dh = C1 * C2 === 0 ? 0 : h2 - h1;
+  if (dh > 180) dh -= 360; else if (dh < -180) dh += 360;
+  const dL = L2 - L1, dC = C2 - C1, dH = 2 * Math.sqrt(C1 * C2) * Math.sin((dh * rad) / 2);
+  const Lb = (L1 + L2) / 2, Cp = (C1 + C2) / 2;
+  const hb = C1 * C2 === 0 ? h1 + h2 : Math.abs(h1 - h2) > 180 ? (h1 + h2 + (h1 + h2 < 360 ? 360 : -360)) / 2 : (h1 + h2) / 2;
+  const T = 1 - 0.17 * Math.cos((hb - 30) * rad) + 0.24 * Math.cos(2 * hb * rad) + 0.32 * Math.cos((3 * hb + 6) * rad) - 0.2 * Math.cos((4 * hb - 63) * rad);
+  const SL = 1 + (0.015 * (Lb - 50) ** 2) / Math.sqrt(20 + (Lb - 50) ** 2), SC = 1 + 0.045 * Cp, SH = 1 + 0.015 * Cp * T;
+  const RT = -2 * Math.sqrt(Cp ** 7 / (Cp ** 7 + 25 ** 7)) * Math.sin(60 * Math.exp(-(((hb - 275) / 25) ** 2)) * rad);
+  return Math.sqrt((dL / SL) ** 2 + (dC / SC) ** 2 + (dH / SH) ** 2 + RT * (dC / SC) * (dH / SH));
+}
+function distinguishable(label, hexA, hexB, min, overHex) {
+  if (![hexA, hexB, overHex].filter(Boolean).every((h) => HEX.test(h))) return fail(`[cvd] ${label}: missing or invalid color`);
+  const paint = (h) => (overHex ? blend(hexToRgba(h), hexToRgba(overHex)) : hexToRgba(h));
+  const [a, b] = [paint(hexA), paint(hexB)];
+  for (const [type, matrix] of Object.entries(CVD)) {
+    const d = deltaE2000(simulate(a, matrix), simulate(b, matrix));
+    check(d >= min, `[cvd] ${label} with ${type}: ΔE ${d.toFixed(1)} < ${min} (${hexA} vs ${hexB})`);
+  }
+}
+
+// ---- per theme: app + syntax, terminal, color blindness ----
+function checkThemePair(themeEntry, terminalEntry) {
+const theme = themeEntry ? readJson(themeEntry.path) : null;
 const t = theme?.tokens ?? {};
 if (theme) {
-  check(theme.base === 'dark', 'theme: base must be "dark"');
+  check(theme.base === 'dark' || theme.base === 'light', 'theme: base must be "dark" or "light"');
   check(t['--background'] && t['--foreground'], 'theme: --background and --foreground are required');
   for (const [name, value] of Object.entries(t)) {
     check(ALLOWED.has(name), `theme: "${name}" is not a token Orca knows`);
@@ -215,10 +290,10 @@ if (theme) {
 }
 
 // ---- terminal ----
-const terminal = manifest?.contributes?.terminalThemes?.[0] ? readJson(manifest.contributes.terminalThemes[0].path) : null;
+const terminal = terminalEntry ? readJson(terminalEntry.path) : null;
 if (terminal) {
   check(terminal.schemaVersion === 1, 'terminal: schemaVersion must be 1');
-  check(terminal.mode === 'dark', 'terminal: mode must be "dark"');
+  check(terminal.mode === (theme?.base ?? 'dark'), `terminal: mode must match the app theme base ("${theme?.base ?? 'dark'}")`);
   const c = terminal.terminal ?? {};
   for (const key of TERMINAL_KEYS) check(HEX.test(c[key] ?? ''), `terminal: ${key} missing or not lowercase hex`);
   for (const key of ['foreground', ...ANSI_ALL.filter((k) => k !== 'black' && k !== 'brightBlack')]) {
@@ -228,55 +303,6 @@ if (terminal) {
   minContrast('terminal foreground on selectionBackground', c.foreground, c.selectionBackground, 4.5);
 }
 
-// ---- color blindness ----
-// Simulates protanopia, deuteranopia and tritanopia (Machado, Oliveira & Fernandes 2009, full
-// severity) and measures how different two colors still look (CIEDE2000). Colors that carry
-// meaning (added vs removed, terminal green vs red) need ΔE >= 10, clearly different at a glance.
-// Code colors need ΔE >= 8 between each pair of the six main categories, so keywords, strings,
-// functions, numbers, types and properties stay apart for color-blind readers too.
-const CVD = {
-  protanopia: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
-  deuteranopia: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
-  tritanopia: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]],
-};
-const toLinear = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-const toGamma = (v) => 255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
-function simulate({ r, g, b }, matrix) {
-  const l = [r, g, b].map(toLinear);
-  const [R, G, B] = matrix.map((row) => toGamma(row[0] * l[0] + row[1] * l[1] + row[2] * l[2]));
-  return { r: R, g: G, b: B, a: 1 };
-}
-function toLab({ r, g, b }) {
-  const [R, G, B] = [r, g, b].map(toLinear);
-  const X = (0.4124 * R + 0.3576 * G + 0.1805 * B) / 0.95047, Y = 0.2126 * R + 0.7152 * G + 0.0722 * B, Z = (0.0193 * R + 0.1192 * G + 0.9505 * B) / 1.08883;
-  const f = (t) => (t > 216 / 24389 ? Math.cbrt(t) : (841 / 108) * t + 4 / 29);
-  return [116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))];
-}
-export function deltaE2000(c1, c2) {
-  const [L1, A1, B1] = toLab(c1), [L2, A2, B2] = toLab(c2), rad = Math.PI / 180;
-  const Cb = (Math.hypot(A1, B1) + Math.hypot(A2, B2)) / 2, G = 0.5 * (1 - Math.sqrt(Cb ** 7 / (Cb ** 7 + 25 ** 7)));
-  const a1 = A1 * (1 + G), a2 = A2 * (1 + G), C1 = Math.hypot(a1, B1), C2 = Math.hypot(a2, B2);
-  const hue = (x, y) => (x === 0 && y === 0 ? 0 : (Math.atan2(y, x) / rad + 360) % 360);
-  const h1 = hue(a1, B1), h2 = hue(a2, B2);
-  let dh = C1 * C2 === 0 ? 0 : h2 - h1;
-  if (dh > 180) dh -= 360; else if (dh < -180) dh += 360;
-  const dL = L2 - L1, dC = C2 - C1, dH = 2 * Math.sqrt(C1 * C2) * Math.sin((dh * rad) / 2);
-  const Lb = (L1 + L2) / 2, Cp = (C1 + C2) / 2;
-  const hb = C1 * C2 === 0 ? h1 + h2 : Math.abs(h1 - h2) > 180 ? (h1 + h2 + (h1 + h2 < 360 ? 360 : -360)) / 2 : (h1 + h2) / 2;
-  const T = 1 - 0.17 * Math.cos((hb - 30) * rad) + 0.24 * Math.cos(2 * hb * rad) + 0.32 * Math.cos((3 * hb + 6) * rad) - 0.2 * Math.cos((4 * hb - 63) * rad);
-  const SL = 1 + (0.015 * (Lb - 50) ** 2) / Math.sqrt(20 + (Lb - 50) ** 2), SC = 1 + 0.045 * Cp, SH = 1 + 0.015 * Cp * T;
-  const RT = -2 * Math.sqrt(Cp ** 7 / (Cp ** 7 + 25 ** 7)) * Math.sin(60 * Math.exp(-(((hb - 275) / 25) ** 2)) * rad);
-  return Math.sqrt((dL / SL) ** 2 + (dC / SC) ** 2 + (dH / SH) ** 2 + RT * (dC / SC) * (dH / SH));
-}
-function distinguishable(label, hexA, hexB, min, overHex) {
-  if (![hexA, hexB, overHex].filter(Boolean).every((h) => HEX.test(h))) return failures.push(`[cvd] ${label}: missing or invalid color`);
-  const paint = (h) => (overHex ? blend(hexToRgba(h), hexToRgba(overHex)) : hexToRgba(h));
-  const [a, b] = [paint(hexA), paint(hexB)];
-  for (const [type, matrix] of Object.entries(CVD)) {
-    const d = deltaE2000(simulate(a, matrix), simulate(b, matrix));
-    check(d >= min, `[cvd] ${label} with ${type}: ΔE ${d.toFixed(1)} < ${min} (${hexA} vs ${hexB})`);
-  }
-}
 if (theme && terminal) {
   const surf = t['--editor-surface'], c = terminal.terminal ?? {};
   distinguishable('diff rows, added vs removed', t['--diff-added-background'], t['--diff-removed-background'], 10, surf);
@@ -289,12 +315,41 @@ if (theme && terminal) {
   const code = { keywords: 'Keywords and storage', strings: 'Strings', functions: 'Functions', numbers: 'Numbers, constants, booleans', types: 'Types and classes', properties: 'Properties and object keys' };
   const names = Object.keys(code);
   for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
-    distinguishable(`${names[i]} vs ${names[j]}`, syntaxColor(code[names[i]]), syntaxColor(code[names[j]]), 8);
+    const [ci, cj] = [syntaxColor(code[names[i]]), syntaxColor(code[names[j]])];
+    // Categories a theme deliberately leaves as plain body text (same color as --foreground) are meant to look alike.
+    const plain = (c) => (c ?? '').toLowerCase() === (t['--foreground'] ?? '').toLowerCase();
+    if (plain(ci) && plain(cj)) continue;
+    distinguishable(`${names[i]} vs ${names[j]}`, ci, cj, 8);
   }
 }
+}
+
+// APCA report (informational): the lowest perceptual contrast among body text and code colors on the
+// editor background. APCA guidance: Lc 75 minimum for body text, Lc 90 preferred, Lc 60 for other
+// readable text. Themes that adopt APCA (Fovea) enforce their targets in their own generator.
+const apcaReport = [];
+function reportApca(title, theme) {
+  const T = theme?.tokens ?? {};
+  if (!HEX.test(T['--editor-surface'] ?? '')) return;
+  const bg = hexToRgba(T['--editor-surface']);
+  const items = [['body text', T['--foreground']], ...(theme.tokenColors ?? []).map((r) => [r.name, r.settings?.foreground])].filter(([, c]) => HEX.test(c ?? ''));
+  const scored = items.map(([n, c]) => [n, Math.abs(apcaLc(hexToRgba(c), bg))]).sort((a, b) => a[1] - b[1]);
+  const body = scored.find(([n]) => n === 'body text');
+  apcaReport.push(`${title}: body text Lc ${body ? body[1].toFixed(0) : '?'}, lowest ${scored[0][0]} Lc ${scored[0][1].toFixed(0)}`);
+}
+
+const appThemes = manifest?.contributes?.themes ?? [];
+const terminalThemes = manifest?.contributes?.terminalThemes ?? [];
+for (const [i, entry] of appThemes.entries()) {
+  PREFIX = appThemes.length > 1 ? `[${entry.title}] ` : '';
+  checkThemePair(entry, terminalThemes[i] ?? terminalThemes[0]);
+  reportApca(entry.title, readJson(entry.path));
+}
+PREFIX = '';
 
 if (failures.length) {
   console.error(`FAIL: ${failures.length} problem(s), ${passed} checks passed\n- ${failures.join('\n- ')}`);
   process.exit(1);
 }
 console.log(`OK: ${passed} checks passed`);
+for (const line of apcaReport) console.log(`  APCA (info) ${line}`);

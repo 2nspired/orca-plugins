@@ -1,0 +1,331 @@
+{
+  "base": "dark",
+  "tokens": {
+    "--background": "#1b1914",
+    "--editor-surface": "#1b1914",
+    "--foreground": "#e8e6dd",
+    "--card": "#22201c",
+    "--card-foreground": "#e8e6dd",
+    "--popover": "#22201c",
+    "--popover-foreground": "#e8e6dd",
+    "--primary": "#65d2d2",
+    "--primary-foreground": "#14130f",
+    "--secondary": "#262521",
+    "--secondary-foreground": "#e8e6dd",
+    "--muted": "#1b1914",
+    "--muted-foreground": "#bdbbb2",
+    "--accent": "#2c2b27",
+    "--accent-foreground": "#e8e6dd",
+    "--border": "#373531",
+    "--input": "#22201c",
+    "--ring": "#65d2d2",
+    "--chart-1": "#65d2d2",
+    "--chart-2": "#fed376",
+    "--chart-3": "#90d6fe",
+    "--chart-4": "#febad9",
+    "--chart-5": "#ff978f",
+    "--sidebar": "#14130f",
+    "--sidebar-foreground": "#e8e6dd",
+    "--sidebar-primary": "#65d2d2",
+    "--sidebar-primary-foreground": "#14130f",
+    "--sidebar-accent": "#2c2b27",
+    "--sidebar-accent-foreground": "#e8e6dd",
+    "--sidebar-border": "#373531",
+    "--sidebar-ring": "#65d2d2",
+    "--worktree-sidebar": "#14130f",
+    "--worktree-sidebar-foreground": "#e8e6dd",
+    "--worktree-sidebar-accent": "#2c2b27",
+    "--worktree-sidebar-accent-foreground": "#e8e6dd",
+    "--worktree-sidebar-border": "#373531",
+    "--worktree-sidebar-ring": "#65d2d2",
+    "--worktree-sidebar-active": "#2c2b27",
+    "--worktree-sidebar-active-border": "#4e4d48",
+    "--host-badge": "#65d2d2",
+    "--host-badge-foreground": "#14130f",
+    "--tab-bar": "#14130f",
+    "--tab-active": "#1b1914",
+    "--tab-active-foreground": "#e8e6dd",
+    "--tab-active-indicator": "#65d2d2",
+    "--tab-inactive": "#14130f",
+    "--tab-inactive-foreground": "#bdbbb2",
+    "--split-divider": "#373531",
+    "--split-divider-hover": "#65d2d2",
+    "--chat-user-message": "#22201c",
+    "--chat-bold-foreground": "#e8e6dd",
+    "--chat-muted-foreground": "#bdbbb2",
+    "--chat-inline-code": "#2c2b27",
+    "--chat-inline-code-foreground": "#e8e6dd",
+    "--chat-code-block": "#14130f",
+    "--chat-selection": "#65d2d247",
+    "--chat-selection-foreground": "#e8e6dd",
+    "--text-link": "#febad9",
+    "--theme-accent-foreground": "#14130f",
+    "--editor-selection": "#65d2d24d",
+    "--diff-added": "#6bfce3",
+    "--diff-added-background": "#003e47",
+    "--diff-added-emphasis": "#17606b",
+    "--diff-added-gutter": "#03515c",
+    "--diff-removed": "#ff949e",
+    "--diff-removed-background": "#552c00",
+    "--diff-removed-emphasis": "#625245",
+    "--diff-removed-gutter": "#713d02",
+    "--git-decoration-added": "#6bfce3",
+    "--git-decoration-modified": "#fed376",
+    "--git-decoration-deleted": "#ff949e",
+    "--git-decoration-renamed": "#febad9",
+    "--git-decoration-untracked": "#6bfce3",
+    "--git-decoration-copied": "#6bfce3",
+    "--git-decoration-ignored": "#bdbbb2"
+  },
+  "tokenColors": [
+    {
+      "name": "Comments",
+      "scope": [
+        "comment",
+        "punctuation.definition.comment"
+      ],
+      "settings": {
+        "foreground": "#b9b7ae",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Strings",
+      "scope": [
+        "string",
+        "punctuation.definition.string",
+        "string.regexp"
+      ],
+      "settings": {
+        "foreground": "#90d6fe"
+      }
+    },
+    {
+      "name": "Keywords and storage",
+      "scope": [
+        "keyword",
+        "storage",
+        "storage.type",
+        "storage.modifier",
+        "keyword.operator.new",
+        "keyword.operator.expression"
+      ],
+      "settings": {
+        "foreground": "#e8e6dd",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Control flow",
+      "scope": [
+        "keyword.control",
+        "keyword.control.flow",
+        "keyword.control.conditional",
+        "keyword.control.loop",
+        "keyword.control.trycatch"
+      ],
+      "settings": {
+        "foreground": "#febad9",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Operators",
+      "scope": [
+        "keyword.operator"
+      ],
+      "settings": {
+        "foreground": "#c7c5be"
+      }
+    },
+    {
+      "name": "Functions",
+      "scope": [
+        "entity.name.function",
+        "support.function",
+        "variable.function"
+      ],
+      "settings": {
+        "foreground": "#e8e6dd"
+      }
+    },
+    {
+      "name": "Numbers, constants, booleans",
+      "scope": [
+        "constant.numeric",
+        "constant.language",
+        "constant.character",
+        "constant.other",
+        "variable.other.constant",
+        "constant.character.escape"
+      ],
+      "settings": {
+        "foreground": "#fed376"
+      }
+    },
+    {
+      "name": "Types and classes",
+      "scope": [
+        "entity.name.type",
+        "entity.name.class",
+        "support.type",
+        "support.class",
+        "entity.other.inherited-class",
+        "storage.type.primitive"
+      ],
+      "settings": {
+        "foreground": "#e8e6dd"
+      }
+    },
+    {
+      "name": "Variables",
+      "scope": [
+        "variable",
+        "variable.other",
+        "variable.parameter",
+        "variable.language"
+      ],
+      "settings": {
+        "foreground": "#e8e6dd"
+      }
+    },
+    {
+      "name": "Properties and object keys",
+      "scope": [
+        "variable.other.property",
+        "variable.other.object.property",
+        "meta.object-literal.key",
+        "support.type.property-name",
+        "entity.name.tag.yaml"
+      ],
+      "settings": {
+        "foreground": "#e8e6dd"
+      }
+    },
+    {
+      "name": "Punctuation",
+      "scope": [
+        "punctuation",
+        "meta.brace",
+        "punctuation.separator",
+        "punctuation.terminator"
+      ],
+      "settings": {
+        "foreground": "#c7c5be"
+      }
+    },
+    {
+      "name": "Tags",
+      "scope": [
+        "entity.name.tag",
+        "punctuation.definition.tag"
+      ],
+      "settings": {
+        "foreground": "#febad9"
+      }
+    },
+    {
+      "name": "Attributes",
+      "scope": [
+        "entity.other.attribute-name"
+      ],
+      "settings": {
+        "foreground": "#e8e6dd",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Decorators",
+      "scope": [
+        "meta.decorator",
+        "punctuation.decorator",
+        "entity.name.function.decorator"
+      ],
+      "settings": {
+        "foreground": "#e8e6dd",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Markdown headings",
+      "scope": [
+        "markup.heading",
+        "entity.name.section.markdown",
+        "punctuation.definition.heading.markdown"
+      ],
+      "settings": {
+        "foreground": "#febad9",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Markdown bold",
+      "scope": [
+        "markup.bold"
+      ],
+      "settings": {
+        "foreground": "#e8e6dd",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Markdown italic",
+      "scope": [
+        "markup.italic"
+      ],
+      "settings": {
+        "foreground": "#e8e6dd",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Markdown links",
+      "scope": [
+        "markup.underline.link",
+        "string.other.link"
+      ],
+      "settings": {
+        "foreground": "#febad9"
+      }
+    },
+    {
+      "name": "Markdown code",
+      "scope": [
+        "markup.inline.raw",
+        "markup.fenced_code.block"
+      ],
+      "settings": {
+        "foreground": "#fed376"
+      }
+    },
+    {
+      "name": "Inserted",
+      "scope": [
+        "markup.inserted"
+      ],
+      "settings": {
+        "foreground": "#73e2ab"
+      }
+    },
+    {
+      "name": "Deleted",
+      "scope": [
+        "markup.deleted"
+      ],
+      "settings": {
+        "foreground": "#ff978f"
+      }
+    },
+    {
+      "name": "Invalid",
+      "scope": [
+        "invalid",
+        "invalid.illegal"
+      ],
+      "settings": {
+        "foreground": "#ff978f",
+        "fontStyle": "underline"
+      }
+    }
+  ]
+}

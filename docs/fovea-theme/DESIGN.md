@@ -87,3 +87,23 @@ WCAG 4.5:1, so existing themes keep passing). Fovea's generator asserts its stri
 ## Left to the builder
 - Exact OKLCH values from the searches; the store images (a clean, non-illustrated look, for
   example a split light/dark editor with a small lightness chart).
+
+## Build notes: where the evidence changed the plan (2026-11-26)
+Running the generator against every target showed four things the design had to absorb:
+
+1. **Three code accents, not four.** At the required contrast, four accents plus error red, body
+   text and comments could not stay apart for color-blind readers (best case ΔE 5.3). Types are now
+   plain body text; strings, numbers and control flow keep color.
+2. **Two lightness levels instead of one.** At equal lightness red, orange, yellow and green collapse
+   for red-green color blindness, and fine detail is resolved by lightness more than hue (Mullen 1985).
+   The search places each accent at Lc 75 or 86 (numbers sit at 82 after solving), preferring the base
+   level. Worst pair across normal vision and three simulations: ΔE 7.4, the measured ceiling.
+3. **Links share the control-flow color.** A separate link color crowded the palette. The teal is kept
+   for the UI highlight only (focus ring, active tab, buttons).
+4. **Errors at Lc 60 in dark mode.** Lc 75 on a dark background forces red into pale pink that reads
+   as grey to color-blind eyes. Errors are rare, short and underlined.
+
+Also: APCA and WCAG 2 disagree in opposite directions (APCA allows lighter greys for dark-on-light),
+so every color meets both. In the light variant that lifts comments to about Lc 74 and muted text to
+WCAG 7:1, which line numbers need on the diff gutters. Added/removed/modified colors come from their
+own search (ΔE ≥ 13 for color-blind readers).

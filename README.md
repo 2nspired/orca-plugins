@@ -12,10 +12,13 @@ can install only the ones you want.
 | [Kurzgesagt for Orca](plugins/kurzgesagt-theme) | A bright night-sky app, syntax and terminal theme | 0.4.0 |
 | [Sunset Drive for Orca](plugins/sunset-drive-theme) | A synthwave sunset app, syntax and terminal theme | 0.2.0 |
 | [Cretaceous for Orca](plugins/cretaceous-theme) | A prehistoric dusk app, syntax and terminal theme | 0.3.0 |
+| [Fovea for Orca](plugins/fovea-theme) | Research-based light and dark themes: APCA contrast, few colors, color-blind checked | 0.1.0 |
 
 [![Sunset Drive for Orca](plugins/sunset-drive-theme/images/cover.png)](plugins/sunset-drive-theme)
 
 [![Cretaceous for Orca](plugins/cretaceous-theme/images/cover.png)](plugins/cretaceous-theme)
+
+[![Fovea for Orca](plugins/fovea-theme/images/cover.png)](plugins/fovea-theme)
 
 ## Accessibility
 
@@ -24,6 +27,8 @@ Every theme is checked by `scripts/verify-theme.mjs` against:
 - **WCAG 2.2 text contrast (AA):** all text and code colors are at least 4.5:1 on every surface
   they appear on, including selections, diff rows and changed-word highlights.
 - **WCAG 2.2 non-text contrast:** focus rings and the active-tab indicator are at least 3:1.
+- **APCA (informational):** the checker reports each theme's perceptual contrast (the WCAG 3
+  candidate). Fovea is built to APCA targets: body text Lc 90, code colors Lc 75 or more.
 - **Color blindness:** protanopia, deuteranopia and tritanopia are simulated (Machado et al.
   2009). Added vs removed lines, git and terminal red/green stay clearly different (ΔE2000 >= 10),
   and the six main code colors stay apart from each other (ΔE2000 >= 8). Diffs use deep teal for

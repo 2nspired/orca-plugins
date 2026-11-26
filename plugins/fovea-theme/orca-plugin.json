@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "fovea-theme",
+  "name": "Fovea for Orca",
+  "version": "0.1.0",
+  "execution": "data",
+  "description": "Research-based light and dark themes: APCA-tuned contrast, few meaningful colors, color-blind safe.",
+  "license": "MIT",
+  "repository": "https://github.com/2nspired/orca-plugins/tree/main/plugins/fovea-theme",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "fovea-light",
+        "title": "Fovea Light",
+        "path": "themes/fovea-light.json"
+      },
+      {
+        "id": "fovea-dark",
+        "title": "Fovea Dark",
+        "path": "themes/fovea-dark.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "fovea-light",
+        "title": "Fovea Light",
+        "path": "terminal/fovea-light.json"
+      },
+      {
+        "id": "fovea-dark",
+        "title": "Fovea Dark",
+        "path": "terminal/fovea-dark.json"
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Fovea for Orca: the same code in Fovea Light and Fovea Dark side by side, with a chart of each color's perceptual contrast"
+  },
+  "screenshots": [
+    {
+      "path": "images/light.png",
+      "alt": "Fovea Light: editor, file tree and terminal on a warm off-white background"
+    },
+    {
+      "path": "images/dark.png",
+      "alt": "Fovea Dark: editor, file tree and terminal on a warm off-black background"
+    },
+    {
+      "path": "images/diff.png",
+      "alt": "Diffs in both variants with teal and rust rows that stay distinct for color-blind readers"
+    },
+    {
+      "path": "images/evidence.png",
+      "alt": "The evidence behind Fovea: each color rule next to the research finding it comes from"
+    }
+  ]
+}
