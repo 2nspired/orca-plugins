@@ -3,7 +3,7 @@
 ![Kurzgesagt for Orca](images/cover.png)
 
 A bright night-sky theme for [Orca](https://github.com/stablyai/orca): deep indigo surfaces,
-a gold highlight, and vivid teal, pink, lime and yellow code colors. It includes an app theme,
+a gold highlight, and vivid teal, pink, lime and peach code colors. It includes an app theme,
 syntax colors and a matching terminal theme.
 
 Every text color is checked against its background, including code inside diffs, so it stays
@@ -11,7 +11,7 @@ bright without getting hard to read.
 
 ![Editor with the file tree, code and terminal](images/editor.png)
 
-![Side-by-side diff with deep red and green rows](images/diff.png)
+![Side-by-side diff with teal added rows and rust removed rows](images/diff.png)
 
 <details>
 <summary>More screenshots</summary>
@@ -46,8 +46,8 @@ If you installed an earlier copy from a local folder, uninstall it first so only
 | Keywords | `#ff4f8b` |
 | Strings | `#9ef25a` |
 | Functions and links | `#3ee0d0` |
-| Numbers and constants | `#ffc93c` |
-| Types and classes | `#ff8a3d` |
+| Numbers and constants | `#ffc09a` |
+| Types and classes | `#f08a30` |
 | Comments | `#aaa6e6` |
 
 ## Customize

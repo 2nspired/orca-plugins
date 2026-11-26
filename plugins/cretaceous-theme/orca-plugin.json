@@ -3,7 +3,7 @@
   "manifestVersion": 2,
   "id": "cretaceous-theme",
   "name": "Cretaceous for Orca",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "execution": "data",
   "description": "Prehistoric dusk dark theme: deep plum, a teal highlight and vivid coral, gold, sky and lavender code.",
   "license": "MIT",
@@ -39,7 +39,7 @@
     },
     {
       "path": "images/diff.png",
-      "alt": "Side-by-side diff with deep red and green rows and readable code colors"
+      "alt": "Side-by-side diff with deep teal added rows and rust removed rows, readable code colors and highlighted changed words"
     },
     {
       "path": "images/terminal.png",

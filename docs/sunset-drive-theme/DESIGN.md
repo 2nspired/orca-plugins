@@ -41,3 +41,10 @@ sunset-road scene drawn in the theme's colors.
 
 Diff rows, changed-word boxes and gutters are dark, nearly solid green and red, picked by search
 so every syntax color stays at 4.5:1 on rows and line numbers stay at 4.5:1 on gutters.
+
+## Accessibility pass (2026-11-26)
+Checked with the color-blindness simulation added to `scripts/verify-theme.mjs`. Diff rows,
+changed-word boxes and gutters are now shared by all themes: added `#002929d9` / `#155056d9` /
+`#00545cd9` (deep teal), removed `#471800d9` / `#733926d9` / `#853700d9` (rust). Dark green vs dark
+red scored ΔE 5 for deuteranopia; teal vs rust scores 17 on rows and 30 on gutters, while every code
+color stays at 4.5:1 on the rows. Code colors changed only where a pair merged: types `#c792ff` → `#a97cff` (deeper violet) and properties `#b8c4ff` → `#8ff0c8` (mint), because sky functions merged with both (ΔE 1.9 and 3.3).

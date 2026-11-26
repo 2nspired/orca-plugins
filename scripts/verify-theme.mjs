@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks an Orca theme plugin against Orca's theme rules, image rules and a readability floor.
+// Checks an Orca theme plugin against Orca's theme rules, image rules, WCAG 2.2 contrast and color-blindness simulation.
 // Usage (from the repo root):  node scripts/verify-theme.mjs plugins/<name>
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
@@ -168,9 +168,10 @@ if (theme) {
   for (const d of ['added', 'modified', 'deleted', 'renamed', 'untracked', 'copied', 'ignored']) {
     minContrast(`[paint] --git-decoration-${d} on --sidebar`, t[`--git-decoration-${d}`], t['--sidebar'], 3);
   }
-  // Focus rings and the active-tab indicator must stand out 2:1 from what they sit on.
+  // Focus rings and the active-tab indicator: WCAG 2.2 asks 3:1 for focus indicators and UI
+  // components (1.4.11, 2.4.13). Orca itself only drops them below 2:1, so this is stricter.
   for (const [mark, bg] of [['--ring', '--background'], ['--sidebar-ring', '--sidebar'], ['--worktree-sidebar-ring', '--worktree-sidebar'], ['--tab-active-indicator', '--tab-active'], ['--tab-active-indicator', '--sidebar']]) {
-    minContrast(`[paint] ${mark} vs ${bg}`, t[mark], t[bg], 2);
+    minContrast(`[wcag] ${mark} vs ${bg}`, t[mark], t[bg], 3);
   }
   // Orca paints chat on a canvas of 5% foreground mixed into the background.
   if (HEX.test(t['--foreground'] ?? '') && HEX.test(t['--background'] ?? '')) {
@@ -225,6 +226,71 @@ if (terminal) {
   }
   minContrast('terminal brightBlack on background', c.brightBlack, c.background, 3);
   minContrast('terminal foreground on selectionBackground', c.foreground, c.selectionBackground, 4.5);
+}
+
+// ---- color blindness ----
+// Simulates protanopia, deuteranopia and tritanopia (Machado, Oliveira & Fernandes 2009, full
+// severity) and measures how different two colors still look (CIEDE2000). Colors that carry
+// meaning (added vs removed, terminal green vs red) need ΔE >= 10, clearly different at a glance.
+// Code colors need ΔE >= 8 between each pair of the six main categories, so keywords, strings,
+// functions, numbers, types and properties stay apart for color-blind readers too.
+const CVD = {
+  protanopia: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  deuteranopia: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+  tritanopia: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]],
+};
+const toLinear = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const toGamma = (v) => 255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
+function simulate({ r, g, b }, matrix) {
+  const l = [r, g, b].map(toLinear);
+  const [R, G, B] = matrix.map((row) => toGamma(row[0] * l[0] + row[1] * l[1] + row[2] * l[2]));
+  return { r: R, g: G, b: B, a: 1 };
+}
+function toLab({ r, g, b }) {
+  const [R, G, B] = [r, g, b].map(toLinear);
+  const X = (0.4124 * R + 0.3576 * G + 0.1805 * B) / 0.95047, Y = 0.2126 * R + 0.7152 * G + 0.0722 * B, Z = (0.0193 * R + 0.1192 * G + 0.9505 * B) / 1.08883;
+  const f = (t) => (t > 216 / 24389 ? Math.cbrt(t) : (841 / 108) * t + 4 / 29);
+  return [116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))];
+}
+export function deltaE2000(c1, c2) {
+  const [L1, A1, B1] = toLab(c1), [L2, A2, B2] = toLab(c2), rad = Math.PI / 180;
+  const Cb = (Math.hypot(A1, B1) + Math.hypot(A2, B2)) / 2, G = 0.5 * (1 - Math.sqrt(Cb ** 7 / (Cb ** 7 + 25 ** 7)));
+  const a1 = A1 * (1 + G), a2 = A2 * (1 + G), C1 = Math.hypot(a1, B1), C2 = Math.hypot(a2, B2);
+  const hue = (x, y) => (x === 0 && y === 0 ? 0 : (Math.atan2(y, x) / rad + 360) % 360);
+  const h1 = hue(a1, B1), h2 = hue(a2, B2);
+  let dh = C1 * C2 === 0 ? 0 : h2 - h1;
+  if (dh > 180) dh -= 360; else if (dh < -180) dh += 360;
+  const dL = L2 - L1, dC = C2 - C1, dH = 2 * Math.sqrt(C1 * C2) * Math.sin((dh * rad) / 2);
+  const Lb = (L1 + L2) / 2, Cp = (C1 + C2) / 2;
+  const hb = C1 * C2 === 0 ? h1 + h2 : Math.abs(h1 - h2) > 180 ? (h1 + h2 + (h1 + h2 < 360 ? 360 : -360)) / 2 : (h1 + h2) / 2;
+  const T = 1 - 0.17 * Math.cos((hb - 30) * rad) + 0.24 * Math.cos(2 * hb * rad) + 0.32 * Math.cos((3 * hb + 6) * rad) - 0.2 * Math.cos((4 * hb - 63) * rad);
+  const SL = 1 + (0.015 * (Lb - 50) ** 2) / Math.sqrt(20 + (Lb - 50) ** 2), SC = 1 + 0.045 * Cp, SH = 1 + 0.015 * Cp * T;
+  const RT = -2 * Math.sqrt(Cp ** 7 / (Cp ** 7 + 25 ** 7)) * Math.sin(60 * Math.exp(-(((hb - 275) / 25) ** 2)) * rad);
+  return Math.sqrt((dL / SL) ** 2 + (dC / SC) ** 2 + (dH / SH) ** 2 + RT * (dC / SC) * (dH / SH));
+}
+function distinguishable(label, hexA, hexB, min, overHex) {
+  if (![hexA, hexB, overHex].filter(Boolean).every((h) => HEX.test(h))) return failures.push(`[cvd] ${label}: missing or invalid color`);
+  const paint = (h) => (overHex ? blend(hexToRgba(h), hexToRgba(overHex)) : hexToRgba(h));
+  const [a, b] = [paint(hexA), paint(hexB)];
+  for (const [type, matrix] of Object.entries(CVD)) {
+    const d = deltaE2000(simulate(a, matrix), simulate(b, matrix));
+    check(d >= min, `[cvd] ${label} with ${type}: ΔE ${d.toFixed(1)} < ${min} (${hexA} vs ${hexB})`);
+  }
+}
+if (theme && terminal) {
+  const surf = t['--editor-surface'], c = terminal.terminal ?? {};
+  distinguishable('diff rows, added vs removed', t['--diff-added-background'], t['--diff-removed-background'], 10, surf);
+  distinguishable('diff gutters, added vs removed', t['--diff-added-gutter'], t['--diff-removed-gutter'], 10, surf);
+  distinguishable('diff markers, added vs removed', t['--diff-added'], t['--diff-removed'], 10);
+  distinguishable('git added vs deleted', t['--git-decoration-added'], t['--git-decoration-deleted'], 10);
+  distinguishable('git modified vs deleted', t['--git-decoration-modified'], t['--git-decoration-deleted'], 10);
+  distinguishable('terminal green vs red', c.green, c.red, 10);
+  const syntaxColor = (name) => theme.tokenColors?.find((r) => r.name === name)?.settings?.foreground;
+  const code = { keywords: 'Keywords and storage', strings: 'Strings', functions: 'Functions', numbers: 'Numbers, constants, booleans', types: 'Types and classes', properties: 'Properties and object keys' };
+  const names = Object.keys(code);
+  for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
+    distinguishable(`${names[i]} vs ${names[j]}`, syntaxColor(code[names[i]]), syntaxColor(code[names[j]]), 8);
+  }
 }
 
 if (failures.length) {

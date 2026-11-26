@@ -11,7 +11,7 @@ numbers in the diff gutter, so it stays warm and vivid without getting hard to r
 
 ![Editor with the file tree, code and terminal](images/editor.png)
 
-![Side-by-side diff with deep red and green rows](images/diff.png)
+![Side-by-side diff with teal added rows and rust removed rows](images/diff.png)
 
 <details>
 <summary>More screenshots</summary>
@@ -40,11 +40,11 @@ Requires Orca 1.4.246 or newer.
 | Sidebar and tab bar | `#2e1236` |
 | Highlight (focus, active tab, buttons) | `#47d6c4` |
 | Text / muted text | `#fbefe4` / `#d9b3c6` |
-| Keywords | `#ff6f61` |
+| Keywords | `#ff6f78` |
 | Strings | `#ffcf6b` |
 | Functions and links | `#4fd8c8` |
-| Numbers and constants | `#ffa36b` |
-| Types and classes | `#d9b0ff` |
+| Numbers and constants | `#ff9a3c` |
+| Types and classes | `#b98aff` |
 | Comments | `#c9b39f` |
 
 ## Customize

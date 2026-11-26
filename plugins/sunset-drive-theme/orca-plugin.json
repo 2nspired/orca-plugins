@@ -3,7 +3,7 @@
   "manifestVersion": 2,
   "id": "sunset-drive-theme",
   "name": "Sunset Drive for Orca",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "execution": "data",
   "description": "Synthwave sunset dark theme: navy night, sun-gold highlight and vivid pink, blue and yellow code.",
   "license": "MIT",
@@ -39,7 +39,7 @@
     },
     {
       "path": "images/diff.png",
-      "alt": "Side-by-side diff with deep red and green rows and readable code colors"
+      "alt": "Side-by-side diff with deep teal added rows and rust removed rows, readable code colors and highlighted changed words"
     },
     {
       "path": "images/terminal.png",

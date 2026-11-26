@@ -9,13 +9,26 @@ can install only the ones you want.
 
 | Plugin | What it is | Version |
 |---|---|---|
-| [Kurzgesagt for Orca](plugins/kurzgesagt-theme) | A bright night-sky app, syntax and terminal theme | 0.3.1 |
-| [Sunset Drive for Orca](plugins/sunset-drive-theme) | A synthwave sunset app, syntax and terminal theme | 0.1.0 |
-| [Cretaceous for Orca](plugins/cretaceous-theme) | A prehistoric dusk app, syntax and terminal theme | 0.2.0 |
+| [Kurzgesagt for Orca](plugins/kurzgesagt-theme) | A bright night-sky app, syntax and terminal theme | 0.4.0 |
+| [Sunset Drive for Orca](plugins/sunset-drive-theme) | A synthwave sunset app, syntax and terminal theme | 0.2.0 |
+| [Cretaceous for Orca](plugins/cretaceous-theme) | A prehistoric dusk app, syntax and terminal theme | 0.3.0 |
 
 [![Sunset Drive for Orca](plugins/sunset-drive-theme/images/cover.png)](plugins/sunset-drive-theme)
 
 [![Cretaceous for Orca](plugins/cretaceous-theme/images/cover.png)](plugins/cretaceous-theme)
+
+## Accessibility
+
+Every theme is checked by `scripts/verify-theme.mjs` against:
+
+- **WCAG 2.2 text contrast (AA):** all text and code colors are at least 4.5:1 on every surface
+  they appear on, including selections, diff rows and changed-word highlights.
+- **WCAG 2.2 non-text contrast:** focus rings and the active-tab indicator are at least 3:1.
+- **Color blindness:** protanopia, deuteranopia and tritanopia are simulated (Machado et al.
+  2009). Added vs removed lines, git and terminal red/green stay clearly different (ΔE2000 >= 10),
+  and the six main code colors stay apart from each other (ΔE2000 >= 8). Diffs use deep teal for
+  added and rust for removed, which stays distinct for red-green color blindness.
+- **Not color alone:** diffs keep their `+` / `−` markers and files their `M` / `U` letters.
 
 ## Install
 

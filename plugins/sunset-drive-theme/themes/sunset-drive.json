@@ -62,13 +62,13 @@
     "--theme-accent-foreground": "#0f1247",
     "--editor-selection": "#c792ff4d",
     "--diff-added": "#6ff0b0",
-    "--diff-added-background": "#12301cd9",
-    "--diff-added-emphasis": "#235233d9",
-    "--diff-added-gutter": "#255635d9",
+    "--diff-added-background": "#002929d9",
+    "--diff-added-emphasis": "#155056d9",
+    "--diff-added-gutter": "#00545cd9",
     "--diff-removed": "#ff4d5e",
-    "--diff-removed-background": "#5a071cd9",
-    "--diff-removed-emphasis": "#86273fd9",
-    "--diff-removed-gutter": "#931f3cd9",
+    "--diff-removed-background": "#471800d9",
+    "--diff-removed-emphasis": "#733926d9",
+    "--diff-removed-gutter": "#853700d9",
     "--git-decoration-added": "#6ff0b0",
     "--git-decoration-modified": "#ffe46b",
     "--git-decoration-deleted": "#ff4d5e",
@@ -159,7 +159,7 @@
         "storage.type.primitive"
       ],
       "settings": {
-        "foreground": "#c792ff"
+        "foreground": "#a97cff"
       }
     },
     {
@@ -193,7 +193,7 @@
         "entity.name.tag.yaml"
       ],
       "settings": {
-        "foreground": "#b8c4ff"
+        "foreground": "#8ff0c8"
       }
     },
     {
@@ -245,7 +245,7 @@
         "entity.name.function.decorator"
       ],
       "settings": {
-        "foreground": "#c792ff",
+        "foreground": "#a97cff",
         "fontStyle": "italic"
       }
     },
@@ -277,7 +277,7 @@
         "markup.italic"
       ],
       "settings": {
-        "foreground": "#b8c4ff",
+        "foreground": "#8ff0c8",
         "fontStyle": "italic"
       }
     },

@@ -41,3 +41,10 @@ background than the other themes. Changes: background `#34153c` → `#3d1a48` (s
 Kurzgesagt and Sunset Drive) with surfaces stepped up; keywords `#ff6f61` coral; properties
 `#9fd4ff` sky; operators `#ffb08a` peach; comments `#c9b39f` sandstone; types `#d9b0ff` lavender;
 error/deleted red `#ff6b75` to stay above 4.5:1 on the brighter plum.
+
+## Accessibility pass (2026-11-26)
+Checked with the color-blindness simulation added to `scripts/verify-theme.mjs`. Diff rows,
+changed-word boxes and gutters are now shared by all themes: added `#002929d9` / `#155056d9` /
+`#00545cd9` (deep teal), removed `#471800d9` / `#733926d9` / `#853700d9` (rust). Dark green vs dark
+red scored ΔE 5 for deuteranopia; teal vs rust scores 17 on rows and 30 on gutters, while every code
+color stays at 4.5:1 on the rows. Code colors changed only where a pair merged: types `#d9b0ff` → `#b98aff`, numbers `#ffa36b` → `#ff9a3c`, keywords `#ff6f61` → `#ff6f78`, because types merged with sky properties (ΔE 2.6) and sand numbers sat between coral and gold.

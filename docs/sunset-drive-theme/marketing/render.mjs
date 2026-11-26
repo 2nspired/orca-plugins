@@ -312,7 +312,7 @@ function diffSide(lines, kind, changed, words) {
 shots.diff = { w: 1280, h: 800, scale: 2, html: page(1280, 800, `
   ${scenery(1280, 800, 23, `${sun(1080, 205, 150)}${sea(1280, 800, 205, 1080)}${palm(1262, 820, 560, -1, 0.9)}`, 205)}
   <div class="copy" style="left:64px;top:56px"><h1 style="font-size:46px">Changes you can read at a glance</h1>
-    <p class="lede" style="font-size:19px;margin-top:10px">Deep green and red rows keep every code color readable.</p></div>
+    <p class="lede" style="font-size:19px;margin-top:10px">Teal and rust rows stay distinct for color-blind eyes too.</p></div>
   <div class="win" style="left:48px;top:230px;width:1184px;height:440px;grid-template-rows:38px 40px 1fr">
     <div class="bar">${DOTS}<span class="ttl">src/drive.ts — working tree</span></div>
     ${tabs(['drive.ts (diff)', 'stops.ts'], 'drive.ts (diff)')}

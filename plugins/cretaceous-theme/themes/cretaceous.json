@@ -62,13 +62,13 @@
     "--theme-accent-foreground": "#220c28",
     "--editor-selection": "#d9b0ff4d",
     "--diff-added": "#6ee7b7",
-    "--diff-added-background": "#12301cd9",
-    "--diff-added-emphasis": "#235233d9",
-    "--diff-added-gutter": "#255635d9",
+    "--diff-added-background": "#002929d9",
+    "--diff-added-emphasis": "#155056d9",
+    "--diff-added-gutter": "#00545cd9",
     "--diff-removed": "#ff4d5e",
-    "--diff-removed-background": "#5a071cd9",
-    "--diff-removed-emphasis": "#86273fd9",
-    "--diff-removed-gutter": "#931f3cd9",
+    "--diff-removed-background": "#471800d9",
+    "--diff-removed-emphasis": "#733926d9",
+    "--diff-removed-gutter": "#853700d9",
     "--git-decoration-added": "#6ee7b7",
     "--git-decoration-modified": "#ffcf6b",
     "--git-decoration-deleted": "#ff4d5e",
@@ -111,7 +111,7 @@
         "keyword.operator.logical.python"
       ],
       "settings": {
-        "foreground": "#ff6f61"
+        "foreground": "#ff6f78"
       }
     },
     {
@@ -145,7 +145,7 @@
         "variable.other.constant"
       ],
       "settings": {
-        "foreground": "#ffa36b"
+        "foreground": "#ff9a3c"
       }
     },
     {
@@ -159,7 +159,7 @@
         "storage.type.primitive"
       ],
       "settings": {
-        "foreground": "#d9b0ff"
+        "foreground": "#b98aff"
       }
     },
     {
@@ -179,7 +179,7 @@
         "variable.language"
       ],
       "settings": {
-        "foreground": "#ff6f61",
+        "foreground": "#ff6f78",
         "fontStyle": "italic"
       }
     },
@@ -215,7 +215,7 @@
         "punctuation.definition.tag"
       ],
       "settings": {
-        "foreground": "#ff6f61"
+        "foreground": "#ff6f78"
       }
     },
     {
@@ -224,7 +224,7 @@
         "entity.other.attribute-name"
       ],
       "settings": {
-        "foreground": "#ffa36b"
+        "foreground": "#ff9a3c"
       }
     },
     {
@@ -245,7 +245,7 @@
         "entity.name.function.decorator"
       ],
       "settings": {
-        "foreground": "#d9b0ff",
+        "foreground": "#b98aff",
         "fontStyle": "italic"
       }
     },
@@ -267,7 +267,7 @@
         "markup.bold"
       ],
       "settings": {
-        "foreground": "#ffa36b",
+        "foreground": "#ff9a3c",
         "fontStyle": "bold"
       }
     },

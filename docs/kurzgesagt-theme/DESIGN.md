@@ -54,3 +54,10 @@ magenta `#ff5fb0`, cyan `#3ee0d0`) with lighter bright variants.
 - 2026-11-26: v0.2.1 stronger diff tints (30% rows, 45% changed words) so added/removed read as green/red instead of grey/purple.
 - 2026-11-26: v0.2.2 dark, nearly solid diff rows. The 30% tints in v0.2.1 lightened rows and pushed code colors below 4.5:1 (reported "hard to read"); verify now checks every syntax color on diff rows.
 - 2026-11-26: v0.3.1 diff gutters medium green `#255635d9` / raspberry `#931f3cd9`. The solid bright gutters in 0.2.2 made line numbers unreadable (1.2:1); verify now checks line numbers on the gutter.
+
+## Accessibility pass (2026-11-26)
+Checked with the color-blindness simulation added to `scripts/verify-theme.mjs`. Diff rows,
+changed-word boxes and gutters are now shared by all themes: added `#002929d9` / `#155056d9` /
+`#00545cd9` (deep teal), removed `#471800d9` / `#733926d9` / `#853700d9` (rust). Dark green vs dark
+red scored ΔE 5 for deuteranopia; teal vs rust scores 17 on rows and 30 on gutters, while every code
+color stays at 4.5:1 on the rows. Code colors changed only where a pair merged: numbers `#ffc93c` → `#ffc09a` (peach) and types `#ff8a3d` → `#f08a30`, because lime strings and yellow numbers looked identical (ΔE 3.4).
