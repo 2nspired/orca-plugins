@@ -133,6 +133,79 @@
           }
         }
       ]
+    },
+    {
+      "id": "2nspired.sunset-drive-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/2nspired/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/sunset-drive-theme"
+      },
+      "description": "A synthwave sunset app, syntax and terminal theme: navy night, a sun-gold highlight and vivid pink, blue and yellow code colors.",
+      "categories": [
+        "themes",
+        "terminal-themes"
+      ],
+      "releases": [
+        {
+          "version": "0.1.0",
+          "commit": "219fabd58b63daadec42b967db53292f8c0556ee",
+          "contentHash": "dbf277ec426ae9a6e84de62633bee041fe091510d4c6bc16cbb24ef4e03e1382",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Sunset Drive for Orca",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Sunset Drive"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Sunset Drive"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/sunset-drive-theme/images/cover.png",
+              "alt": "Sunset Drive for Orca: a navy editor window with pink, yellow and blue code in front of a striped synthwave sun over the sea",
+              "sha256": "095447483a9f845d6fc9d46d33ca1a1da9fe43cacae4d07092185e1778ad5183",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/sunset-drive-theme/images/editor.png",
+                "alt": "Editor with a file tree, TypeScript in pink, blue, yellow and orange, and a terminal panel below",
+                "sha256": "b767302a707ebc6dca94c14883749e0abbc26966eb8f532b4cb456da66783feb",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/sunset-drive-theme/images/diff.png",
+                "alt": "Side-by-side diff with deep red and green rows and readable code colors",
+                "sha256": "556fd47865ec9194e235fa24418d59e3924100ab2f48f5ec572c6e0f017130e1",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/sunset-drive-theme/images/terminal.png",
+                "alt": "Terminal running tests and git status beside swatches of all sixteen terminal colors",
+                "sha256": "6117e5fd93d4802e5ff51ba880eb119534689dbc28f0ce483a4fc3c416905592",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/sunset-drive-theme/images/palette.png",
+                "alt": "The Sunset Drive palette with each color role and hex value",
+                "sha256": "6278666b876a0a4ff2f5c8eede3f5dd36c1ceec25d6908c4a4ad2b1501a0184b",
+                "width": 2560,
+                "height": 1600
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }
