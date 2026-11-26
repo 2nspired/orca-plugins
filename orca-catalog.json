@@ -222,6 +222,87 @@
           }
         }
       ]
+    },
+    {
+      "id": "2nspired.fovea-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/2nspired/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/fovea-theme"
+      },
+      "description": "Research-based light and dark themes: APCA-tuned contrast, few meaningful colors, checked for color blindness.",
+      "categories": [
+        "themes",
+        "terminal-themes"
+      ],
+      "releases": [
+        {
+          "version": "0.1.0",
+          "commit": "f635e32286476c5dcb9347692fd2c9ac76798235",
+          "contentHash": "4c711cad9442c5f6a6256ff1874eba4ed5bb81ea402744a1b188e7b689911fbc",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Fovea for Orca",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Fovea Light"
+            },
+            {
+              "kind": "themes",
+              "name": "Fovea Dark"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Fovea Light"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Fovea Dark"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/fovea-theme/images/cover.png",
+              "alt": "Fovea for Orca: the same code in Fovea Light and Fovea Dark side by side, with a chart of each color's perceptual contrast",
+              "sha256": "5442c0ed0d2818b5a039e8008e98901817a9c0739a37169e5d282801002a6dbc",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/fovea-theme/images/light.png",
+                "alt": "Fovea Light: editor, file tree and terminal on a warm off-white background",
+                "sha256": "9ba2f5b2ebbf85e776231982e70538e12df45755e78e61955cc4c58432c31467",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/fovea-theme/images/dark.png",
+                "alt": "Fovea Dark: editor, file tree and terminal on a warm off-black background",
+                "sha256": "aa98d6878f2c03106f1cd9240da119c70a5972b8fa7a101d9dd2073ee01ea96b",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/fovea-theme/images/diff.png",
+                "alt": "Diffs in both variants with teal and rust rows that stay distinct for color-blind readers",
+                "sha256": "e8b39abbae308cfe3e9f3b58f9f550b7e03a0d324343b726f0519b184c3fd178",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/fovea-theme/images/evidence.png",
+                "alt": "The evidence behind Fovea: each color rule next to the research finding it comes from",
+                "sha256": "136ec2190b4f5f88c1826e044256875e20da4e3c6adfc98e7047a7c9f1ed1ec2",
+                "width": 2560,
+                "height": 1600
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }
