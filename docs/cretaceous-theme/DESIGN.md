@@ -1,0 +1,35 @@
+# Cretaceous theme for Orca — design (2026-11-26)
+
+## Why
+A third theme, warm where Kurzgesagt and Sunset Drive are cool, based on a prehistoric dusk
+wallpaper (crimson sky, a teal T. rex, plum shadows, a gold horizon, a mint lake). The wallpaper
+was only a color reference and is not shipped.
+
+## Decisions
+- Highlight is **teal** (the chosen option): focus, active tab and buttons stay calm, and red keeps
+  its usual meaning (errors, removed lines). Crimson shows up in keywords and accents.
+- Backgrounds are deep plum, not red, so the theme stays easy on the eyes.
+- Name "Cretaceous" (avoids film trademarks).
+
+## Palette (sampled from the reference, adjusted for contrast)
+| Role | Hex | From the reference |
+|---|---|---|
+| Editor background | `#34153c` | plum shadows `#2a0e22`, lifted |
+| Sidebar, tab bar | `#26102d` | darker foliage |
+| Cards, popovers, active tab | `#42194a` | wine clouds |
+| Hover / selection surface | `#552158` | wine `#6e1234` toward violet |
+| Borders | `#5e2a63` | |
+| Main text | `#fbefe4` | bone (teeth) |
+| Muted text | `#d9b3c6` | mauve `#624f59`, lightened |
+| Highlight (focus, active tab, buttons) | `#47d6c4` | dino teal |
+| Keywords | `#ff5a6e` | crimson-coral sky |
+| Strings | `#ffcf6b` | gold horizon |
+| Functions and links | `#4fd8c8` | teal |
+| Numbers and constants | `#ffa36b` | sand `#d6a36b`, warmed |
+| Types and classes | `#c98bff` | purple sky corner |
+| Properties | `#ffb3d1` | tongue pink, lightened |
+| Comments | `#c79bb8` italic | mauve |
+| Added / removed | `#6ee7b7` / `#ff4d5e` | mint lake / crimson |
+
+Diff rows, changed-word boxes and gutters reuse the dark green and red that already pass every
+check; the checker confirms them on plum.
