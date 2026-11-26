@@ -9,16 +9,20 @@ can install only the ones you want.
 
 | Plugin | What it is | Version |
 |---|---|---|
-| [Kurzgesagt for Orca](plugins/kurzgesagt-theme) | A bright night-sky app, syntax and terminal theme | 0.2.2 |
+| [Kurzgesagt for Orca](plugins/kurzgesagt-theme) | A bright night-sky app, syntax and terminal theme | 0.3.0 |
 
 ![Kurzgesagt theme in the editor](plugins/kurzgesagt-theme/images/editor.png)
 
-## Install a plugin from this repo
+## Install
 
-1. Clone or download this repo.
-2. In Orca, open **Settings → Plugins → Development folders** and add the plugin's folder,
-   for example `<where you cloned it>/orca-plugins/plugins/kurzgesagt-theme`.
+This repo is an Orca plugin catalog, so you add it once and install from it inside Orca:
+
+1. In Orca, open **Settings → Plugins → Add catalog** and enter
+   `https://github.com/2nspired/orca-plugins`.
+2. Find the plugin in the catalog and install it.
 3. Pick the theme in **Settings → Appearance** (and in the terminal settings for terminal colors).
+
+New versions arrive as updates in **Settings → Plugins**.
 
 Each plugin's README has its own details.
 
@@ -44,6 +48,18 @@ only Node 22, with no packages to install.
 
 After changing a theme's colors, re-render its store images, for example
 `node docs/kurzgesagt-theme/marketing/render.mjs` (needs Google Chrome).
+
+To try local edits in Orca, add the plugin folder under **Settings → Plugins → Development
+folders**. Installing from a local path instead copies a snapshot, which won't change when you
+edit the files.
+
+### Releasing a new version
+
+1. Bump `version` in the plugin's `orca-plugin.json`, commit and push.
+2. Add a release entry for that commit to the top of the plugin's `releases` in
+   `orca-catalog.json`. Orca's validator (`pnpm validate:plugin <folder>` in an Orca checkout)
+   prints the entry, including the `contentHash` Orca checks.
+3. Commit the catalog on its own and push.
 
 ## License
 

@@ -3,10 +3,11 @@
   "manifestVersion": 2,
   "id": "kurzgesagt-theme",
   "name": "Kurzgesagt for Orca",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "execution": "data",
   "description": "Kurzgesagt-inspired dark app, syntax and terminal theme.",
   "license": "MIT",
+  "repository": "https://github.com/2nspired/orca-plugins/tree/main/plugins/kurzgesagt-theme",
   "engines": {
     "orca": ">=1.4.246"
   },

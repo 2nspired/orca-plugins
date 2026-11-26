@@ -26,10 +26,14 @@ bright without getting hard to read.
 
 Requires Orca 1.4.246 or newer.
 
-1. Download this folder (or clone the repo it lives in).
-2. In Orca, open **Settings → Plugins → Development folders** and add the full path to this folder.
+1. In Orca, open **Settings → Plugins → Add catalog** and enter
+   `https://github.com/2nspired/orca-plugins`.
+2. Install **Kurzgesagt for Orca** from that catalog.
 3. In **Settings → Appearance**, pick **Kurzgesagt** as the app theme.
 4. In the terminal settings, pick **Kurzgesagt** as the terminal theme.
+
+If you installed an earlier copy from a local folder, uninstall it first so only one
+"Kurzgesagt" theme is listed.
 
 ## Colors
 
@@ -53,8 +57,8 @@ Requires Orca 1.4.246 or newer.
 2. From the repo root, run `node scripts/verify-theme.mjs plugins/kurzgesagt-theme`.
    It catches misspelled color names (Orca ignores them silently), colors Orca would swap out
    while drawing, and text that drops below 4.5:1 contrast.
-3. Quit Orca with **Cmd+Q** and reopen it. Orca caches development plugins, so switching
-   themes alone keeps showing the old colors.
+3. To see your edits, add this folder under **Settings → Plugins → Development folders**
+   (Orca reads it live). Installing from a local path copies a snapshot that won't change.
 
 ## Credits
 
