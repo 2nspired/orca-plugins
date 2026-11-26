@@ -303,6 +303,87 @@
           }
         }
       ]
+    },
+    {
+      "id": "2nspired.folio-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/2nspired/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/folio-theme"
+      },
+      "description": "Paper light and dark themes: ivory and lamp-lit pages, ink-toned code, soft measured contrast and a highlighter for selections.",
+      "categories": [
+        "themes",
+        "terminal-themes"
+      ],
+      "releases": [
+        {
+          "version": "0.1.0",
+          "commit": "979095cb711daee19649439ed8eb5e38b9c12551",
+          "contentHash": "d727d4805f1cb5de47cb89c96a33520235b7b5062f67518aa74a73e6c7f9079e",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Folio for Orca",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Folio Light"
+            },
+            {
+              "kind": "themes",
+              "name": "Folio Dark"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Folio Light"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Folio Dark"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/folio-theme/images/cover.png",
+              "alt": "Folio for Orca: the same code on an ivory page in Folio Light and a lamp-lit brown page in Folio Dark, each with a yellow highlighter selection",
+              "sha256": "213533b2d2629ffc2fde9410ceb2dd1d6b1847d90ffe56bef1e88abd8f47fb18",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/folio-theme/images/light.png",
+                "alt": "Folio Light: editor, file tree and terminal on an ivory page with oxblood, indigo, viridian, plum and sepia code",
+                "sha256": "6b2b5e96b1515d7fce3a6c752d9a56ad359f6765fb7978fbc62c41ffb4193337",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/folio-theme/images/dark.png",
+                "alt": "Folio Dark: editor, file tree and terminal on a warm brown page with rose, soft blue, sage, lilac and amber code",
+                "sha256": "827e2d43c5fceb607d2dda2018165af88038428e957b4a33b74ad29420f7f472",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/folio-theme/images/diff.png",
+                "alt": "Side-by-side diffs in both variants with blue added rows and rust removed rows",
+                "sha256": "4955cdc49af000e6653d6ef67f5118f96841c469bcab782af78b084a1cf9e22f",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/folio-theme/images/palette.png",
+                "alt": "Specimen sheet of every Folio ink in both variants, with hex values and APCA contrast",
+                "sha256": "2eee1c4c5d5c5a26b13052f1214f1abcd63e08ebb5eef5f367caca8b030428e4",
+                "width": 2560,
+                "height": 1600
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }
