@@ -206,6 +206,79 @@
           }
         }
       ]
+    },
+    {
+      "id": "2nspired.cretaceous-theme",
+      "source": {
+        "kind": "git",
+        "url": "https://github.com/2nspired/orca-plugins.git",
+        "ref": "main",
+        "path": "plugins/cretaceous-theme"
+      },
+      "description": "A prehistoric dusk app, syntax and terminal theme: deep plum, a teal highlight and vivid crimson, gold and violet code colors.",
+      "categories": [
+        "themes",
+        "terminal-themes"
+      ],
+      "releases": [
+        {
+          "version": "0.1.0",
+          "commit": "48cb361d4f1e01a646a52dc2d7e1f7a489e879db",
+          "contentHash": "0a41ab051964af6565661b8dc295d705ba3666a9a18efb9dece6505c7165ee66",
+          "execution": "data",
+          "minimumOrca": "1.4.246",
+          "name": "Cretaceous for Orca",
+          "contributes": [
+            {
+              "kind": "themes",
+              "name": "Cretaceous"
+            },
+            {
+              "kind": "terminalThemes",
+              "name": "Cretaceous"
+            }
+          ],
+          "images": {
+            "cover": {
+              "path": "plugins/cretaceous-theme/images/cover.png",
+              "alt": "Cretaceous for Orca: a plum editor window with teal, crimson and gold code in front of a volcano and a long-necked dinosaur at dusk",
+              "sha256": "9be6b306d66654183d3d73c3ebd209ef5f722f6c989f4e7a19a063015aedd76e",
+              "width": 1600,
+              "height": 1000
+            },
+            "screenshots": [
+              {
+                "path": "plugins/cretaceous-theme/images/editor.png",
+                "alt": "Editor with a file tree, TypeScript in crimson, teal, gold and violet, and a terminal panel below",
+                "sha256": "f249123dd70df62d269cee1c343ff23c4e37fcaad341d2f4c12efae83f020a0b",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/cretaceous-theme/images/diff.png",
+                "alt": "Side-by-side diff with deep red and green rows and readable code colors",
+                "sha256": "3ca1195bf4748a51e3cf5204994a8b3aa1cd4eaba2ef8497831928e3ad068a58",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/cretaceous-theme/images/terminal.png",
+                "alt": "Terminal running tests and git status beside swatches of all sixteen terminal colors",
+                "sha256": "e1a26a722263340a8239bf28aec8235d3d280f11f45667e7650caa2165dbfd0d",
+                "width": 2560,
+                "height": 1600
+              },
+              {
+                "path": "plugins/cretaceous-theme/images/palette.png",
+                "alt": "The Cretaceous palette with each color role and hex value",
+                "sha256": "fe04c5efc2f80b90a428e010567b0481320fd2b27ef2b44774a7433b1b3c641d",
+                "width": 2560,
+                "height": 1600
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }
