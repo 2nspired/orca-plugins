@@ -12,7 +12,7 @@
         "ref": "main",
         "path": "plugins/kurzgesagt-theme"
       },
-      "description": "A bright night-sky app, syntax and terminal theme: deep indigo, a gold highlight and vivid code colors. Fan-made, inspired by Kurzgesagt.",
+      "description": "Bright night-sky dark theme: deep indigo, a gold highlight and vivid code colors. Fan-made, inspired by Kurzgesagt.",
       "categories": [
         "themes",
         "terminal-themes"
@@ -85,7 +85,7 @@
         "ref": "main",
         "path": "plugins/sunset-drive-theme"
       },
-      "description": "A synthwave sunset app, syntax and terminal theme: navy night, a sun-gold highlight and vivid pink, blue, yellow and mint code colors.",
+      "description": "Synthwave sunset dark theme: navy night, a sun-gold highlight and vivid pink, yellow, blue and mint code.",
       "categories": [
         "themes",
         "terminal-themes"
@@ -158,7 +158,7 @@
         "ref": "main",
         "path": "plugins/cretaceous-theme"
       },
-      "description": "A prehistoric dusk app, syntax and terminal theme: deep plum, a teal highlight and vivid coral, gold, sky and lavender code colors.",
+      "description": "Prehistoric dusk dark theme: deep plum, a teal highlight and coral, gold, sky and lavender code.",
       "categories": [
         "themes",
         "terminal-themes"
