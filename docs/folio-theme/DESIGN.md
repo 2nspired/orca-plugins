@@ -1,6 +1,6 @@
-# Folio theme for Orca: design (2026-11-26)
+# Folio theme for Orca: design
 
-## Why
+## Concept
 A paper theme in a light and a dark version, soft on the eyes during the day and in the evening.
 Fovea, the research theme, is utilitarian. Folio keeps a set of contrast rules but is meant to
 look good first: colors are picked by eye and then held to the rules, rather than produced by an
@@ -9,7 +9,7 @@ optimizer.
 **Name:** *Folio*, a sheet of a book. Variants: **Folio Light** (an ivory page) and **Folio Dark**
 (a page under a reading lamp).
 
-## Goals, non-goals, anti-goals
+## Goals and non-goals
 - Goal: feel like ink on paper. Warm surfaces, ink-toned code, and a yellow highlighter for
   selections and search matches.
 - Goal: softer contrast than Fovea, but every text color still meets WCAG 2 (4.5:1).
@@ -17,7 +17,7 @@ optimizer.
 - Non-goal: maximum contrast or maximum vividness.
 - Anti-goal: neon colors, pure black or white, or a dark variant so dark it reads as black.
 
-## Approaches considered
+## Approach
 1. **Hand-picked palette, checked by rules (chosen).** The colors carry the look. A build script
    enforces the contrast targets, and `scripts/verify-theme.mjs` enforces WCAG, Orca's paint rules
    and color-blindness separation. When a color fails, it is nudged rather than replaced.
@@ -27,17 +27,6 @@ optimizer.
 
 The dark variant uses a **lamp-lit page** (a warm, medium-dark brown with cream text), not a
 charcoal sketchbook. That makes it the most distinct from Fovea Dark and keeps it from reading as black.
-
-## Contrast rules
-| Rule | Target | Enforced by |
-|---|---|---|
-| Body text | APCA Lc 75–92 (soft: below Fovea's 90 in dark mode, never maximum glare) | `build.mjs` |
-| Code colors, comments, punctuation | APCA Lc 60 or more | `build.mjs` |
-| Every text color on every surface | WCAG 2 4.5:1, including selections, diff rows and line numbers on diff gutters | `verify-theme.mjs` |
-| Code categories under color blindness | ΔE2000 8 or more between each pair, under protanopia, deuteranopia and tritanopia | `verify-theme.mjs` |
-| Added vs removed, git and terminal red/green | ΔE2000 10 or more | `verify-theme.mjs` |
-
-Measured: Folio Light body text Lc 87, code Lc 69–77. Folio Dark body text Lc 84, code Lc 60–70.
 
 ## Palette
 | Role | Folio Light | Folio Dark |
@@ -56,7 +45,20 @@ Measured: Folio Light body text Lc 87, code Lc 69–77. Folio Dark body text Lc 
 | UI accent (buttons, focus, active tab) | indigo `#2f5a8a` | lamp amber `#e2b45f` |
 | Diff added / removed | blue rows / rust rows | deep blue rows / deep rust rows |
 
-## Build notes: where the rules changed the plan
+## Accessibility
+| Rule | Target | Enforced by |
+|---|---|---|
+| Body text | APCA Lc 75–92 (soft: below Fovea's 90 in dark mode, never maximum glare) | `build.mjs` |
+| Code colors, comments, punctuation | APCA Lc 60 or more | `build.mjs` |
+| Every text color on every surface | WCAG 2 4.5:1, including selections, diff rows and line numbers on diff gutters | `verify-theme.mjs` |
+| Code categories under color blindness | ΔE2000 8 or more between each pair, under protanopia, deuteranopia and tritanopia | `verify-theme.mjs` |
+| Added vs removed, git and terminal red/green | ΔE2000 10 or more | `verify-theme.mjs` |
+
+Measured: Folio Light body text Lc 87, code Lc 69–77. Folio Dark body text Lc 84, code Lc 60–70.
+
+## History
+0.1: build notes on where the rules changed the plan.
+
 - The first hand-picked inks failed the color-blindness checks. Strings vs types (blue vs purple)
   and keywords vs functions (red vs green) merged under red-green color blindness. A small search
   kept each ink's hue family and moved only its lightness and saturation, staying as close to

@@ -1,50 +1,56 @@
-# Sunset Drive theme for Orca — design (2026-11-26)
+# Sunset Drive theme for Orca: design
 
-## Why
-A second theme in the mood of two synthwave sunset wallpapers (a coastal road at
-dusk: navy night sky, a magenta and violet band, a yellow-to-orange sun). The wallpapers were only
-a color reference and are not shipped. Same goals as Kurzgesagt: exciting and bright enough to see
-clearly, still easy on the eyes.
+## Concept
+A synthwave sunset dark theme in the mood of a coastal road at dusk: a navy night sky, a magenta
+and violet band, and a yellow-to-orange sun. Two wallpapers were used only as a color reference
+and are not shipped. Like Kurzgesagt, it should be exciting and bright enough to see clearly while
+staying easy on the eyes.
 
-## Goals / non-goals
-- Goal: one dark theme for app, syntax and terminal, published in the same catalog.
-- Goal: navy surfaces, sun-gold highlight, hot pink / sky blue / sun yellow / orange / violet code.
-- Goal: every text color passes `scripts/verify-theme.mjs` (Orca's paint rules, 4.5:1 text,
-  readable diffs and diff gutters).
-- Non-goal: shipping or tracing the reference wallpapers (AI-generated, watermarked, car badges).
-- Anti-goal: neon text on neon fills; muddy purple-on-navy text.
+## Goals and non-goals
+- Goal: one dark theme for the app, syntax highlighting and the terminal.
+- Goal: navy surfaces, a sun-gold highlight, and hot pink, sky blue, sun yellow, orange and violet code.
+- Non-goal: shipping or tracing the reference wallpapers. The store images use an original scene.
+- Anti-goal: neon text on neon fills, or muddy purple-on-navy text.
 
 ## Approach
-Same structure as `plugins/kurzgesagt-theme` (hand-written JSON plus the shared checker), chosen
-because it is proven and every color stays easy to find. Store images come from an original
-sunset-road scene drawn in the theme's colors.
+The same structure as Kurzgesagt: hand-written JSON checked by `scripts/verify-theme.mjs`. Colors
+were sampled from the references, then adjusted for contrast.
 
-## Palette (sampled from the references, then adjusted for contrast)
+## Palette
 | Role | Hex | From the reference |
 |---|---|---|
 | Editor background | `#1c1f63` | night sky `#161962`, lifted slightly |
 | Sidebar, tab bar | `#141753` | upper sky `#0b104a` |
-| Cards, popovers, active tab | `#262a78` | ocean `#112190`, toned down |
-| Hover / selection surface | `#34318f` | ocean toward violet |
+| Cards, popovers | `#262a78` | ocean `#112190`, toned down |
+| Hover, active rows | `#34318f` | ocean toward violet |
+| Secondary surface | `#2b2c80` | between card and hover |
 | Borders | `#3a3a9a` | |
-| Main text | `#fdf2ff` | warm white |
-| Muted text | `#c2b5ec` | road lines, lilac |
-| Highlight (focus, active tab, buttons) | `#ffa526` | sun, orange-gold |
+| Body text / muted text | `#fdf2ff` / `#c2b5ec` | warm white / lilac road lines |
+| Highlight (focus, active tab, buttons) | `#ffa526` | the sun, orange-gold |
 | Keywords | `#ff5cb8` | sun halo, hot pink |
 | Strings | `#ffe46b` | sun core, yellow |
-| Functions and links | `#63c5ff` | ocean, sky blue |
-| Numbers and constants | `#ffa047` | low sun, orange |
-| Types and classes | `#c792ff` | sky band, violet |
-| Properties | `#b8c4ff` | periwinkle |
-| Comments | `#d59ab8` italic | lit building edges, dusty rose |
-| Added / removed | `#6ff0b0` / `#ff4d5e` | mint (no green in the scene) / tail lights |
+| Functions, links | `#63c5ff` | ocean, sky blue |
+| Numbers, constants | `#ffa047` | low sun, orange |
+| Types, classes | `#a97cff` | sky band, violet |
+| Properties | `#8ff0c8` | mint |
+| Comments | `#d59ab8`, italic | lit building edges, dusty rose |
+| Selection | `#c792ff` at 30% | sky band |
+| Diff markers added / removed | `#6ff0b0` / `#ff4d5e` | mint / tail lights |
 
-Diff rows, changed-word boxes and gutters are dark, nearly solid green and red, picked by search
-so every syntax color stays at 4.5:1 on rows and line numbers stay at 4.5:1 on gutters.
+## Accessibility
+- Every text and code color is at least WCAG 4.5:1 on every surface it appears on, including selections,
+  diff rows and line numbers on diff gutters. The lowest is 4.54:1 on the editor background.
+- Diff rows, changed words and gutters use the shared teal and rust scheme (see the Kurzgesagt design notes).
+- Under simulated color blindness, the worst pair of code colors is ΔE2000 9.2 apart (the minimum is 8).
+- APCA (informational): body text Lc 98. The dimmest code color is about Lc 39, the trade-off for a
+  vivid palette.
 
-## Accessibility pass (2026-11-26)
-Checked with the color-blindness simulation added to `scripts/verify-theme.mjs`. Diff rows,
-changed-word boxes and gutters are now shared by all themes: added `#002929d9` / `#155056d9` /
-`#00545cd9` (deep teal), removed `#471800d9` / `#733926d9` / `#853700d9` (rust). Dark green vs dark
-red scored ΔE 5 for deuteranopia; teal vs rust scores 17 on rows and 30 on gutters, while every code
-color stays at 4.5:1 on the rows. Code colors changed only where a pair merged: types `#c792ff` → `#a97cff` (deeper violet) and properties `#b8c4ff` → `#8ff0c8` (mint), because sky functions merged with both (ΔE 1.9 and 3.3).
+## History
+- 0.1: first version, with diff rows in dark green and red.
+- 0.2: accessibility pass. Teal and rust diffs. Types moved from `#c792ff` to `#a97cff` and
+  properties from periwinkle `#b8c4ff` to mint `#8ff0c8`, because sky-blue functions merged with
+  both for color-blind readers (ΔE 1.9 and 3.3).
+
+## Files
+- `plugins/sunset-drive-theme/themes/sunset-drive.json`, `terminal/sunset-drive.json`: the theme, edited by hand.
+- `docs/sunset-drive-theme/marketing/render.mjs`: the store images.

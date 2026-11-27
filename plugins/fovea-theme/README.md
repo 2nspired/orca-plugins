@@ -29,25 +29,30 @@ Requires Orca 1.4.246 or newer.
 1. In Orca, open **Settings → Plugins → Add catalog** and enter
    `https://github.com/2nspired/orca-plugins` (skip this if you already added it).
 2. Install **Fovea for Orca** from that catalog.
-3. In **Settings → Appearance**, choose **Fovea Light** for light mode and **Fovea Dark** for dark
-   mode, and let Orca follow the system appearance. Do the same for the terminal theme.
+3. In **Settings → Appearance**, pick **Fovea Light** for light mode and **Fovea Dark** for dark
+   mode, and let Orca follow the system appearance.
+4. In the terminal settings, pick the **Fovea Light** and **Fovea Dark** terminal themes the same way.
 
-## What gets color
+## Colors
 
-| Code | Treatment |
-|---|---|
-| Strings | blue |
-| Numbers and constants | amber |
-| Control flow (`if`, `for`, `return`, `throw`, `await`) | plum, bold |
-| Errors | red, underlined; red is used nowhere else in code |
-| Comments | dimmed, italic |
-| Other keywords | body color, bold |
-| Variables, properties, types, function calls | body color |
-| Punctuation and operators | dimmed |
+| Code | Fovea Light | Fovea Dark |
+|---|---|---|
+| Strings | blue `#046790` | blue `#90d6fe` |
+| Numbers and constants | amber `#674c02` | amber `#fed376` |
+| Control flow (`if`, `for`, `return`, `throw`, `await`), bold | plum `#9d3d71` | pink `#febad9` |
+| Errors, underlined (red is used nowhere else in code) | `#b81a25` | `#ff978f` |
+| Comments, italic | `#66645d` | `#b9b7ae` |
+| Other keywords, bold | body text | body text |
+| Variables, properties, types, function calls | body text `#3e3c35` | body text `#e8e6dd` |
+| Punctuation and operators | dimmed | dimmed |
+| Highlight (focus, active tab, buttons) | teal `#067272` | teal `#65d2d2` |
 
-Markdown: headings in plum, links in plum, code spans in amber.
+Markdown: headings and links in the control-flow color, code spans in amber.
 
-## Measured contrast (APCA Lc on the editor background)
+## Accessibility
+
+Fovea is built to APCA targets (the WCAG 3 candidate) and meets WCAG 2 as well. Measured APCA
+contrast on the editor background:
 
 | | Fovea Light | Fovea Dark |
 |---|---|---|
@@ -57,8 +62,12 @@ Markdown: headings in plum, links in plum, code spans in amber.
 | Comments | 74 | 62 |
 | Errors | 75 | 61 |
 
-Every text color also meets WCAG 2 (4.5:1) on every surface it appears on, including selections,
-diff rows and changed-word highlights.
+- Every text color also meets WCAG 2 (4.5:1) on every surface it appears on, including selections,
+  diff rows and changed-word highlights.
+- Focus rings and the active-tab indicator are at least 3:1.
+- Checked against simulated protanopia, deuteranopia and tritanopia: every pair of colors stays at
+  least ΔE2000 7 apart, and added vs removed and git colors at least 10.
+- Diffs keep their `+` and `−` markers, so changes never rely on color alone.
 
 ## Evidence
 

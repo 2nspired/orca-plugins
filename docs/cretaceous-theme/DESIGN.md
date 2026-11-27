@@ -1,50 +1,61 @@
-# Cretaceous theme for Orca — design (2026-11-26)
+# Cretaceous theme for Orca: design
 
-## Why
-A third theme, warm where Kurzgesagt and Sunset Drive are cool, based on a prehistoric dusk
-wallpaper (crimson sky, a teal T. rex, plum shadows, a gold horizon, a mint lake). The wallpaper
-was only a color reference and is not shipped.
+## Concept
+A prehistoric dusk dark theme, warm where Kurzgesagt and Sunset Drive are cool. It is based on a
+dinosaur wallpaper with a crimson sky, a teal T. rex, plum shadows, a gold horizon and a mint lake.
+The wallpaper was only a color reference and is not shipped. The name avoids film trademarks.
 
-## Decisions
-- Highlight is **teal** (the chosen option): focus, active tab and buttons stay calm, and red keeps
-  its usual meaning (errors, removed lines). Crimson shows up in keywords and accents.
-- Backgrounds are deep plum, not red, so the theme stays easy on the eyes.
-- Name "Cretaceous" (avoids film trademarks).
+## Goals and non-goals
+- Goal: one dark theme for the app, syntax highlighting and the terminal.
+- Goal: deep plum surfaces (not red, so the theme stays easy on the eyes) and a teal highlight.
+- Goal: red keeps its usual meaning. It is reserved for errors and removed lines; keywords are coral.
+- Anti-goal: a wall of pinks, or purple-on-purple text.
 
-## Palette (sampled from the reference, adjusted for contrast)
+## Approach
+The same structure as Kurzgesagt: hand-written JSON checked by `scripts/verify-theme.mjs`. Colors
+were sampled from the reference, then adjusted for contrast. Teal was chosen as the highlight
+over crimson, so focus rings, the active tab and buttons stay calm.
+
+## Palette
 | Role | Hex | From the reference |
 |---|---|---|
-| Editor background | `#34153c` | plum shadows `#2a0e22`, lifted |
-| Sidebar, tab bar | `#26102d` | darker foliage |
-| Cards, popovers, active tab | `#42194a` | wine clouds |
-| Hover / selection surface | `#552158` | wine `#6e1234` toward violet |
-| Borders | `#5e2a63` | |
-| Main text | `#fbefe4` | bone (teeth) |
-| Muted text | `#d9b3c6` | mauve `#624f59`, lightened |
-| Highlight (focus, active tab, buttons) | `#47d6c4` | dino teal |
-| Keywords | `#ff5a6e` | crimson-coral sky |
+| Editor background | `#3d1a48` | plum shadows `#2a0e22`, lifted |
+| Sidebar, tab bar | `#2e1236` | darker foliage |
+| Cards, popovers | `#4c1f57` | wine clouds |
+| Hover, active rows | `#612a6b` | wine toward violet |
+| Secondary surface | `#55235f` | between card and hover |
+| Borders | `#6a3373` | |
+| Body text / muted text | `#fbefe4` / `#d9b3c6` | bone / mauve, lightened |
+| Highlight (focus, active tab, buttons) | `#47d6c4` | dinosaur teal |
+| Keywords | `#ff6f78` | coral sky |
 | Strings | `#ffcf6b` | gold horizon |
-| Functions and links | `#4fd8c8` | teal |
-| Numbers and constants | `#ffa36b` | sand `#d6a36b`, warmed |
-| Types and classes | `#c98bff` | purple sky corner |
-| Properties | `#ffb3d1` | tongue pink, lightened |
-| Comments | `#c79bb8` italic | mauve |
-| Added / removed | `#6ee7b7` / `#ff4d5e` | mint lake / crimson |
+| Functions, links | `#4fd8c8` | teal |
+| Numbers, constants | `#ff9a3c` | orange sand |
+| Types, classes | `#b98aff` | purple sky corner |
+| Properties | `#9fd4ff` | sky |
+| Operators | `#ffb08a` | peach |
+| Comments | `#c9b39f`, italic | sandstone |
+| Errors | `#ff6b75` | crimson |
+| Selection | `#d9b0ff` at 30% | lavender |
+| Diff markers added / removed | `#6ee7b7` / `#ff4d5e` | mint lake / crimson |
 
-Diff rows, changed-word boxes and gutters reuse the dark green and red that already pass every
-check; the checker confirms them on plum.
+## Accessibility
+- Every text and code color is at least WCAG 4.5:1 on every surface it appears on, including selections,
+  diff rows and line numbers on diff gutters. The lowest is 5.29:1 on the editor background.
+- Diff rows, changed words and gutters use the shared teal and rust scheme (see the Kurzgesagt design notes).
+- Under simulated color blindness, the worst pair of code colors is ΔE2000 8.0 apart (the minimum is 8).
+- APCA (informational): body text Lc 95. The dimmest code color is about Lc 45, the trade-off for a
+  vivid palette.
 
-## 0.2.0 readability pass (2026-11-26)
-Contrast already passed; the problems were relationships between colors. Too many pinks
-(keywords, properties, operators, comments), purple-on-purple comments and types, and a darker
-background than the other themes. Changes: background `#34153c` → `#3d1a48` (same brightness as
-Kurzgesagt and Sunset Drive) with surfaces stepped up; keywords `#ff6f61` coral; properties
-`#9fd4ff` sky; operators `#ffb08a` peach; comments `#c9b39f` sandstone; types `#d9b0ff` lavender;
-error/deleted red `#ff6b75` to stay above 4.5:1 on the brighter plum.
+## History
+- 0.1: first version.
+- 0.2: readability pass. Contrast already passed; the problem was colors that looked alike. There
+  were too many pinks and the background was darker than the other themes. The background moved
+  from `#34153c` to `#3d1a48`, properties became sky blue, operators peach and comments sandstone.
+- 0.3: accessibility pass. Teal and rust diffs. Types, numbers and keywords were adjusted where pairs
+  merged for color-blind readers: types and sky properties (ΔE 2.6), and sand numbers sitting between
+  coral and gold.
 
-## Accessibility pass (2026-11-26)
-Checked with the color-blindness simulation added to `scripts/verify-theme.mjs`. Diff rows,
-changed-word boxes and gutters are now shared by all themes: added `#002929d9` / `#155056d9` /
-`#00545cd9` (deep teal), removed `#471800d9` / `#733926d9` / `#853700d9` (rust). Dark green vs dark
-red scored ΔE 5 for deuteranopia; teal vs rust scores 17 on rows and 30 on gutters, while every code
-color stays at 4.5:1 on the rows. Code colors changed only where a pair merged: types `#d9b0ff` → `#b98aff`, numbers `#ffa36b` → `#ff9a3c`, keywords `#ff6f61` → `#ff6f78`, because types merged with sky properties (ΔE 2.6) and sand numbers sat between coral and gold.
+## Files
+- `plugins/cretaceous-theme/themes/cretaceous.json`, `terminal/cretaceous.json`: the theme, edited by hand.
+- `docs/cretaceous-theme/marketing/render.mjs`: the store images.
